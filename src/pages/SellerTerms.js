@@ -11,6 +11,8 @@ const DEFAULT_COMMISSION_PCT = 15;
 const MIN_FEE_INR = 5;
 const CREATOR_RATE_PCT = 3;
 const EXAMPLE_SUBTOTAL = 1000;
+const REDUCED_PCT = 5; // shop-service SHOPIFY_BILLING_CUT_PCT
+const SETTLE_DAYS = 14; // shop-service SHOPIFY_BILLING_SETTLE_DAYS
 
 const inr = (n) =>
     new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
@@ -21,7 +23,7 @@ const SellerTerms = () => {
             <Navbar />
             <div className="privacy-container container">
                 <h1>Shopify Sellers &amp; Terms</h1>
-                <p className="last-updated">Last Updated: 20 October 2026</p>
+                <p className="last-updated">Last Updated: 1 December 2026</p>
 
                 <LegalToc />
 
@@ -70,8 +72,10 @@ const SellerTerms = () => {
                             The commission is billed through Shopify as a usage charge on your Shopify bill.
                             When you install the app you approve this charge on Shopify&apos;s own confirmation
                             screen; no charge is made until you approve it. Shopify collects the amount with
-                            your regular Shopify invoice. Orders already placed settle at the rate in force at
-                            the time of the order.
+                            your regular Shopify invoice. Each order is billed once, {SETTLE_DAYS} days after it
+                            is first fulfilled, so returns can settle first; an order with an open return is billed
+                            when the return closes. The rate used is the rate in force for your store when the
+                            order is billed.
                         </p>
                     </div>
 
@@ -104,10 +108,26 @@ const SellerTerms = () => {
                         <h2>6. Returns and Refunds</h2>
                         <p>
                             Returns and refunds are handled by your store on Shopify under your own policies.
-                            The commission is charged when the order is placed. If an order is cancelled or
-                            refunded in full, write to{' '}
-                            <a href="mailto:team@trendbag.in">team@trendbag.in</a> with the order number and
-                            TrendBag will credit the commission on that order against your next charges.
+                            The commission on an order depends on how it ends:
+                        </p>
+                        <ul>
+                            <li>
+                                Delivered and kept, or returned because of the store (wrong, damaged or defective
+                                item): the full commission ({DEFAULT_COMMISSION_PCT}% by default, minimum{' '}
+                                {inr(MIN_FEE_INR)}).
+                            </li>
+                            <li>
+                                Cancelled by the store, returned for a reason that is not the store&apos;s fault, or
+                                refunded by the store without a return: a reduced commission of {REDUCED_PCT}%
+                                (minimum {inr(MIN_FEE_INR)}).
+                            </li>
+                            <li>Cancelled at the buyer&apos;s request: no commission.</li>
+                        </ul>
+                        <p>
+                            If an order changes after it is billed (for example, a later return), the difference
+                            is charged or credited automatically, and credits are deducted from your next charges.
+                            Questions about a charge:{' '}
+                            <a href="mailto:team@trendbag.in">team@trendbag.in</a>.
                         </p>
                     </div>
 
