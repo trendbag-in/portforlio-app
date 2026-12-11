@@ -18,11 +18,12 @@ const PRODUCT_LINKS = [
   { label: 'Open the app', href: 'https://app.trendbag.in', external: true }
 ];
 
-const STATIC_PAGES = new Set(PRODUCT_LINKS.filter((l) => l.to).map((l) => l.to));
+// /brands and /creators are React routes; the other product pages are static kit pages
+const STATIC_PAGES = new Set(PRODUCT_LINKS.filter((l) => l.to && !['/brands', '/creators'].includes(l.to)).map((l) => l.to));
 
 const COMPANY_LINKS = [
   { label: 'About', to: '/about' },
-  { label: 'Book a demo', to: '/brands#request' },
+  { label: 'Book a demo', to: '/brands#contact' },
   { label: 'Contact', href: '#contact' }
 ];
 

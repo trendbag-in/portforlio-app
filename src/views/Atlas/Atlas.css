@@ -105,46 +105,112 @@
   letter-spacing: -0.02em;
 }
 
-.atlas-essay ol {
+.atlas-contents ol {
   list-style: none;
-  margin: 2.5rem 0 0;
+  margin: 2rem 0 0;
   padding: 0;
-  counter-reset: s;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 4rem;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.35rem 2rem;
 }
 
-.atlas-essay li {
-  counter-increment: s;
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  align-items: baseline;
-  padding-top: 1.25rem;
+.atlas-essay .atlas-contents a {
+  display: flex;
+  gap: 1rem;
+  padding: 0.55rem 0;
   border-top: 1px solid var(--tb-line);
+  color: var(--tb-ink-2);
+  text-decoration: none;
+  font-size: 0.95rem;
 }
 
-.atlas-essay li::before {
-  content: counter(s, decimal-leading-zero);
+.atlas-contents a:hover {
+  color: var(--tb-ink);
+}
+
+.atlas-contents span,
+.atlas-essay-body h3 span,
+.atlas-cites span {
   color: var(--tb-ink-3);
   font-family: var(--tb-sans);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
+  min-width: 2.5rem;
+  display: inline-block;
 }
 
-.atlas-essay h3 {
-  grid-column: 2;
-  font-size: 1rem;
-  font-weight: 500;
+.atlas-essay-body {
+  max-width: 42rem;
+  margin-top: 3.5rem;
+}
+
+.atlas-essay-body h3 {
+  scroll-margin-top: 6rem;
+  margin: 3.25rem 0 1rem;
+  font-family: var(--tb-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--tb-ink);
 }
 
-.atlas-essay p {
-  grid-column: 2;
-  margin-top: 0.65rem;
-  line-height: 1.65;
+.atlas-essay-body h3:first-child {
+  margin-top: 0;
+}
+
+.atlas-essay-body p {
+  margin-bottom: 1.1rem;
+  line-height: 1.72;
   color: var(--tb-ink-2);
-  font-size: 0.96rem;
+  font-size: 1rem;
+}
+
+.atlas-principles {
+  margin: 0;
+}
+
+.atlas-principles div {
+  padding: 1rem 0;
+  border-top: 1px solid var(--tb-line);
+}
+
+.atlas-principles dt {
+  font-weight: 500;
+  color: var(--tb-ink);
+  margin-bottom: 0.35rem;
+}
+
+.atlas-principles dd {
+  margin: 0;
+  line-height: 1.68;
+  color: var(--tb-ink-2);
+}
+
+.atlas-cite {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.atlas-cite a {
+  text-decoration: none !important;
+  color: var(--tb-ink-3) !important;
+}
+
+.atlas-cites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atlas-cites li {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--tb-line);
+  color: var(--tb-ink-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  scroll-margin-top: 6rem;
 }
 
 .atlas-essay a {
@@ -365,8 +431,7 @@
   }
 
   .atlas-header,
-  .atlas-body,
-  .atlas-essay ol {
+  .atlas-body {
     grid-template-columns: 1fr;
   }
 
@@ -384,4 +449,9 @@
   .atlas-kinds button::after {
     transition: none !important;
   }
+}
+
+.atlas-text .atlas-lead {
+  font-size: 1.12rem;
+  color: var(--tb-ink);
 }

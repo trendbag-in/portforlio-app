@@ -661,11 +661,11 @@ function shell(p, { headTags, byPath, body, moments, grow = {}, hero }) {
 <html lang="en-IN" data-theme="light" data-api="${esc(process.env.REACT_APP_API_BASE || 'https://api.trendbag.in')}" data-type="editorial" data-radius="soft" data-ground="paper" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<script>(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${headTags}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#000000">
 <meta name="site-kind" content="editorial">
 <meta name="page-type" content="editorial">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

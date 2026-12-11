@@ -87,3 +87,28 @@
 }
 .mk-calc-out { margin: 1.5rem 0 0.5rem; font-family: var(--tb-display); font-size: 1.75rem; font-weight: 500; }
 .mk-calc-note { margin: 0; color: var(--tb-ink-2); font-size: 0.9375rem; }
+
+/* one system with home + Atlas: hairlines on white, no filled cards, no shadows */
+.mk-page .mk-card,
+.mk-page .mk-related-card {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--tb-line);
+  border-radius: 0;
+  padding: 1.25rem 0 0;
+}
+.mk-page .mk-grid { gap: 2.5rem 2rem; }
+.mk-page .mk-step { color: var(--tb-ink-3); font-family: var(--tb-sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.mk-page .mk-card h3 { font-weight: 500; font-size: 1.05rem; }
+.mk-page .mk-card p { font-size: 0.96rem; line-height: 1.65; }
+.mk-page .mk-hero-img { border: 0; border-radius: 0; }
+.mk-page .mk-badge { background: none; border: 1px solid var(--tb-line); color: var(--tb-ink-2); }
+
+.mk-page .mk-faq { max-width: 48rem; margin-left: 0; }
+.mk-page .mk-faq-item { border-bottom: 0; border-top: 1px solid var(--tb-line); }
+.mk-page .mk-faq-item:last-child { border-bottom: 1px solid var(--tb-line); }
+.mk-page .mk-faq-item summary { list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.mk-page .mk-faq-item summary::-webkit-details-marker { display: none; }
+.mk-page .mk-faq-item summary::after { content: '+'; color: var(--tb-ink-3); font-weight: 400; }
+.mk-page .mk-faq-item[open] summary::after { content: '−'; }

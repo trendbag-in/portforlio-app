@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { HomeView, AboutUsView, ContactView, FooterView } from './views';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
@@ -52,11 +52,6 @@ const AtlasPage = ({ entry }) => (
 );
 
 // Legal pages have no <main>; their heading is the start of the content there.
-// the bio aliases land on the static marketing pages with a full load (a client route would render MarketingPage)
-const FullLoad = ({ to }) => {
-  window.location.replace(to);
-  return null;
-};
 
 const skipToContent = (e) => {
   e.preventDefault();
@@ -112,8 +107,8 @@ function App() {
           ))}
 
           {/* Short aliases for Instagram bios and word of mouth */}
-          <Route path="/brand" element={<FullLoad to="/brands" />} />
-          <Route path="/creator" element={<FullLoad to="/creators" />} />
+          <Route path="/brand" element={<Navigate to="/brands" replace />} />
+          <Route path="/creator" element={<Navigate to="/creators" replace />} />
 
           {/* Error Page - Catch all unmatched routes */}
           <Route path="*" element={<ErrorPage />} />

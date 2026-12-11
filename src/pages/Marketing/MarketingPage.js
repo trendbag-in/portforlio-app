@@ -71,7 +71,7 @@ const Section = ({ s }) => (
 // One template for every marketing route; the page itself is data (src/content/pages-*.json).
 const MarketingPage = ({ page }) => (
   <>
-    <Navbar minimal cta={page.cta} />
+    <Navbar cta={page.cta} />
     <main id="main" tabIndex={-1} className="mk-page">
       <header id="top" className="mk-hero section-block">
         <div className={`container${page.hero ? ' mk-hero-split' : ''}`}>

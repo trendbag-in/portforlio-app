@@ -43,6 +43,7 @@ for (const kind of KINDS) {
       region: (n.region || []).map((r) => names[r]).filter(Boolean),
       definition: n.definition || '',
       context: n.context || '',
+      article: src.article || [],
       related: (n.related || [])
         .filter((r) => KINDS.includes(r.split('.')[0]) && names[r])
         .map((r) => ({ slug: slugOf(r), name: names[r] })),

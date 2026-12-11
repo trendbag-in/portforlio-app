@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from '../Logo';
 import { useHome, PLAY_URL } from '../../hooks/home';
 import { canRemember } from '../../hooks/consent';
@@ -23,7 +23,7 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
         { id: 'looks', label: 'Looks' }
       ];
   const [activeSection, setActiveSection] = useState('');
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState('dark');
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -31,7 +31,7 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
   // index.html already applied the theme before first paint; this only syncs
   // the toggle's own state to whatever it picked.
   useEffect(() => {
-    setTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
   }, []);
 
   const toggleTheme = () => {
@@ -100,9 +100,14 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
             </button>
           ))}
           {ROUTE_LINKS.map((l) => (
-            <a key={l.to} href={l.to} className={`navbar-link ${location.pathname.startsWith(l.to) ? 'is-active' : ''}`}>
+            <Link
+              key={l.to}
+              to={l.to}
+              onClick={() => setMenuOpen(false)}
+              className={`navbar-link ${location.pathname.startsWith(l.to) ? 'is-active' : ''}`}
+            >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 

@@ -18,7 +18,7 @@ const CookieBanner = () => {
     if (value === 'all') {
       // Keep what the visitor already picked this visit.
       try {
-        localStorage.setItem('theme', document.documentElement.getAttribute('data-theme') || 'light');
+        localStorage.setItem('theme', document.documentElement.getAttribute('data-theme') || 'dark');
       } catch (e) { /* storage blocked */ }
     }
     setOpen(false);

@@ -18,6 +18,8 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf8'));
 
 const siteMeta = read('site-meta.json');
 const pages = [...read('pages-a.json'), ...read('pages-b.json')];
+// marketing pages served by the React app (MarketingPage) rather than as static kit pages
+const REACT_PAGES = new Set(['/brands', '/creators']);
 const byPath = Object.fromEntries([...siteMeta, ...pages].map((p) => [p.path, p]));
 
 const esc = (s = '') =>
@@ -128,7 +130,7 @@ function atlasPages() {
       path: `/atlas/${e.slug}`,
       title: fit(`${e.name}: ${KIND[e.kind]} | TrendBag Atlas`, 0, 65) || e.name,
       description:
-        fit(e.definition || e.context, 70, 170) ||
+        fit(e.article?.[0] || e.definition || e.context, 70, 170) ||
         `${e.name}, a${e.kind === 'aesthetic' ? 'n' : ''} ${KIND[e.kind]} in the TrendBag Atlas, with images and the sources it is based on.`
     }))
   ];
@@ -144,7 +146,7 @@ async function main() {
     // marketing pages are static kit pages (scripts/landing-pages.js); the rest stay the React shell
     const html = p.html
       ? p.html({ headTags: headFor(p), byPath })
-      : p.sections
+      : p.sections && !REACT_PAGES.has(p.path)
       ? renderLanding(p, { headTags: headFor(p), byPath })
       : template.replace('</head>', headFor(p) + '</head>');
     const out = p.path === '/' ? templatePath : path.join(BUILD, p.path.slice(1) + '.html');
