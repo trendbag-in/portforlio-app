@@ -5,7 +5,7 @@ import { prefersReducedMotion } from './motion';
 // pictures open out. Tags new content as React renders it, so no page needs markup for this.
 const CANDIDATES = 'main :is(h1, h2, h3, p, li, dl, figure, picture, img, blockquote, form, table, .btn)';
 // Already moving on their own (hero, looks grid, letter index) or opted out.
-const SKIP = '#hero, .h-section--looks, .lx, .mk-hero-visual, [data-no-reveal]';
+const SKIP = '#hero, .hr-read, .stack-track, .pin-track, .cx-track, .h-section--looks, .lx, .mk-hero-visual, [data-no-reveal]';
 const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 
 const KEYFRAMES = {

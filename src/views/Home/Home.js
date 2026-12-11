@@ -5,6 +5,8 @@ import { LOOKS } from '../../data/looks';
 import { useHome, PLAY_URL, WEB_APP_URL } from '../../hooks/home';
 import { useAtlas, KINDS } from '../../hooks/atlas';
 import { prefersReducedMotion } from '../../hooks/motion';
+import Wardrobe from '../Wardrobe/Wardrobe';
+import Trip from '../Trip/Trip';
 import './Home.css';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
@@ -1065,6 +1067,8 @@ const Home = () => {
     <>
       <LayeredHero lead={lead} />
       <Looks looks={looks} />
+      <Wardrobe />
+      <Trip />
       {home?.theme && <Theme t={home.theme} />}
       <AtlasSection />
       {read && <ReadSection look={read} />}

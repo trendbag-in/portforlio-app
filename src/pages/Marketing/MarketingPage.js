@@ -1,3 +1,5 @@
+import Brand from '../../views/Brand/Brand';
+import Creator from '../../views/Creator/Creator';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../../components/Navbar/Navbar';
@@ -69,8 +71,13 @@ const Section = ({ s }) => (
   </section>
 );
 
+// product walkthroughs restored from the persona site, shown under the hero
+const FEATURES = { '/brands': Brand, '/creators': Creator };
+
 // One template for every marketing route; the page itself is data (src/content/pages-*.json).
-const MarketingPage = ({ page }) => (
+const MarketingPage = ({ page }) => {
+  const Feature = FEATURES[page.path];
+  return (
   <>
     <Navbar cta={page.cta} />
     <main id="main" tabIndex={-1} className="mk-page">
@@ -95,6 +102,7 @@ const MarketingPage = ({ page }) => (
       </header>
 
       {page.tool === 'er-calculator' && <ErCalculator />}
+      {Feature && <Feature />}
 
       {page.sections.map((s) => <Section key={s.id} s={s} />)}
 
@@ -135,6 +143,7 @@ const MarketingPage = ({ page }) => (
     </main>
     <FooterView />
   </>
-);
+  );
+};
 
 export default MarketingPage;
