@@ -7,6 +7,7 @@ const PATHS = {
   '/platform/attribution': <><path d="M4 20h16" /><path d="M6.5 16v-4M11 16V8M15.5 16v-6M20 16V5" /></>,
   '/platform/creator-intelligence': <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /><circle cx="10.5" cy="9" r="2" /><path d="M7 14c.8-1.4 2-2 3.5-2s2.7.6 3.5 2" /></>,
   '/platform/partnership-ads': <><path d="M4 10v4h3l6 4V6l-6 4z" /><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" /></>,
+  '/find-creators': <><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" /><circle cx="17" cy="9.5" r="2.3" /><path d="M16 14.6c2.2-.2 3.9 1 4.5 3.4" /></>,
   '/creator-audit': <><path d="M4 16a8 8 0 1 1 16 0" /><path d="m12 16 4-5" /><circle cx="12" cy="16" r="1" /></>,
   '/brands': <><path d="M4 9.5 5.5 4h13L20 9.5" /><path d="M4 9.5h16v1a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3 0z" /><path d="M5.5 13v7h13v-7M10 20v-4h4v4" /></>,
   '/creators': <><rect x="3.5" y="6" width="17" height="13" rx="2" /><path d="M8.5 6 10 4h4l1.5 2" /><circle cx="12" cy="12.5" r="3.5" /></>

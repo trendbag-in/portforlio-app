@@ -143,6 +143,9 @@
   color: var(--tb-paper);
 }
 
+.navbar-cta svg { transition: translate var(--tb-fast) var(--tb-ease); }
+.navbar-cta:hover svg { translate: 3px 0; }
+
 .navbar-burger {
   display: none;
 }

@@ -99,14 +99,16 @@ const MarketingPage = ({ page }) => (
       {page.sections.map((s) => <Section key={s.id} s={s} />)}
 
       <section id="faq" className="mk-section section-block">
-        <div className="container mk-faq">
-          <h2>Frequently asked questions</h2>
-          {page.faq.map((f) => (
-            <details key={f.q} className="mk-faq-item">
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+        <div className="container">
+          <div className="mk-faq">
+            <h2>Frequently asked questions</h2>
+            {page.faq.map((f) => (
+              <details key={f.q} className="mk-faq-item">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

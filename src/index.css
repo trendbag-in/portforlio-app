@@ -28,7 +28,7 @@ body {
   background: var(--tb-paper);
   color: var(--tb-ink);
   font-family: var(--tb-sans);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
   /* clip, not hidden — overflow-x:hidden makes this a scroll container and
      silently breaks position:sticky for every descendant. */
@@ -54,7 +54,7 @@ h1 {
   font-family: var(--tb-display);
   font-variation-settings: 'opsz' 72;
   font-weight: 400;
-  font-size: clamp(2.8rem, 5.8vw, 5.25rem);
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
   line-height: 1.02;
   letter-spacing: var(--tb-tracking);
   color: var(--tb-ink);
@@ -65,7 +65,7 @@ h2 {
   font-family: var(--tb-display);
   font-variation-settings: 'opsz' 48;
   font-weight: 400;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--tb-ink);
@@ -110,7 +110,7 @@ img {
 /* ---------- Layout ---------- */
 
 .container {
-  max-width: 90rem;
+  max-width: 76rem;
   margin: 0 auto;
   padding: 0 clamp(1rem, 4vw, 3rem);
 }
@@ -133,7 +133,7 @@ img {
 
 .section-lede {
   margin-top: 1rem;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   color: var(--tb-ink-2);
 }
 
@@ -179,4 +179,9 @@ main:focus {
 .legal-inline-btn {
   color: var(--tb-accent-ink);
   text-decoration: underline;
+}
+
+/* hidden until useAutoReveal plays it in */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rv="0"] { opacity: 0; }
 }

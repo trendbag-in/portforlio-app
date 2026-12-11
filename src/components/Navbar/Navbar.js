@@ -19,6 +19,7 @@ const PLATFORM = [
   { to: '/platform/attribution', label: 'Attribution', note: 'See which creator drove each order' },
   { to: '/platform/creator-intelligence', label: 'Creator intelligence', note: 'Niche, language and engagement per creator' },
   { to: '/platform/partnership-ads', label: 'Partnership ads', note: 'Run creator posts as Meta ads' },
+  { to: '/find-creators', label: 'Find creators', note: 'Browse opted-in creators by niche' },
   { to: '/creator-audit', label: 'Creator audit', note: 'Free engagement-rate check' }
 ];
 
@@ -80,7 +81,7 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
       {l.label}
     </Link>
   );
-  const onPlatform = PLATFORM.some((l) => location.pathname === l.to);
+  const onPlatform = PLATFORM.some((l) => location.pathname === l.to || location.pathname.startsWith(l.to + '/'));
 
   // Highlight the section under the top bar: the lowest one whose top has passed it.
   useEffect(() => {

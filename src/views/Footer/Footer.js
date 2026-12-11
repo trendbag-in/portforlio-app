@@ -18,8 +18,6 @@ const PRODUCT_LINKS = [
   { label: 'Open the app', href: 'https://app.trendbag.in', external: true }
 ];
 
-// every marketing page is a React route; only the creator directory is still a static kit page
-const STATIC_PAGES = new Set(['/find-creators']);
 
 const COMPANY_LINKS = [
   { label: 'About', to: '/about' },
@@ -66,11 +64,8 @@ const Footer = () => {
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' });
   };
 
-  // the marketing pages are static pages (scripts/landing-pages.js): a full page load, not a client route
   const renderLink = (link) =>
-    link.to && STATIC_PAGES.has(link.to.split('#')[0]) ? (
-      <a href={link.to} className="footer-link">{link.label}</a>
-    ) : link.to ? (
+    link.to ? (
       <Link to={link.to} className="footer-link">{link.label}</Link>
     ) : link.external ? (
       <a href={link.href} target="_blank" rel="noopener noreferrer" className="footer-link">

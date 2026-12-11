@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Post-build: one static HTML file per route with its own title, description, canonical,
-// Open Graph/Twitter tags and JSON-LD. Marketing pages render in the React app; /find-creators pages are whole static
-// pages built on the tasteskill kit in public/assets.
+// Open Graph/Twitter tags and JSON-LD; every route renders in the React app.
 // Also writes sitemap.xml + robots.txt.
 //
 // Files are written as build/<path>.html (not <path>/index.html) so the Cloudflare assets
@@ -17,7 +16,6 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf8'));
 
 const siteMeta = read('site-meta.json');
 const pages = [...read('pages-a.json'), ...read('pages-b.json')];
-const byPath = Object.fromEntries([...siteMeta, ...pages].map((p) => [p.path, p]));
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -135,15 +133,16 @@ function atlasPages() {
 
 async function main() {
   // the creator directory reads the public API; it falls back to static niches, so this never fails the build
-  const dirPages = [...directory.pages(await directory.load()), ...atlasPages()];
+  const creators = await directory.load();
+  fs.mkdirSync(path.join(BUILD, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(BUILD, 'data', 'creators.json'), JSON.stringify(directory.snapshot(creators)));
+  const dirPages = [...directory.pages(creators), ...atlasPages()];
   const problems = [];
   for (const p of [...siteMeta, ...pages, ...dirPages]) {
     if (p.title.length > 65) problems.push(`${p.path}: title ${p.title.length} chars`);
     if (p.description.length < 70 || p.description.length > 170) problems.push(`${p.path}: description ${p.description.length} chars`);
-    // marketing pages are static kit pages (scripts/landing-pages.js); the rest stay the React shell
-    const html = p.html
-      ? p.html({ headTags: headFor(p), byPath })
-      : template.replace('</head>', headFor(p) + '</head>');
+    // every route is the React shell with its own head tags
+    const html = template.replace('</head>', headFor(p) + '</head>');
     const out = p.path === '/' ? templatePath : path.join(BUILD, p.path.slice(1) + '.html');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);

@@ -16,9 +16,11 @@ import { PAGES } from './content/pages';
 import Navbar from './components/Navbar';
 import CookieBanner from './components/CookieBanner/CookieBanner';
 import { AtlasIndex, AtlasEntry } from './views/Atlas/Atlas';
+import FindCreators from './views/FindCreators/FindCreators';
 
 import ScrollToTop from './components/ScrollToTop';
 import { useSpotlight } from './hooks/motion';
+import useAutoReveal from './hooks/useAutoReveal';
 
 const Landing = () => (
   <>
@@ -64,6 +66,7 @@ const skipToContent = (e) => {
 
 function App() {
   useSpotlight();
+  useAutoReveal();
   return (
     <Router>
       <ScrollToTop />
@@ -105,6 +108,9 @@ function App() {
           {PAGES.map((p) => (
             <Route key={p.path} path={p.path} element={<MarketingPage page={p} />} />
           ))}
+
+          <Route path="/find-creators" element={<FindCreators />} />
+          <Route path="/find-creators/:niche" element={<FindCreators />} />
 
           {/* Short aliases for Instagram bios and word of mouth */}
           <Route path="/brand" element={<Navigate to="/brands" replace />} />

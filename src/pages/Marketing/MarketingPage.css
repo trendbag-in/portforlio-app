@@ -13,12 +13,12 @@
   letter-spacing: 0.08em;
 }
 .mk-h1 { max-width: 16ch; margin: 1rem 0 0; }
-.mk-lede { max-width: 40rem; font-size: 1.1875rem; }
+.mk-lede { max-width: 40rem; font-size: 1.05rem; }
 .mk-hero-cta { margin-top: 2rem; text-decoration: none; }
 .mk-hero-text { min-width: 0; }
 .mk-hero-visual { position: relative; margin: 2.5rem 0 0; }
 .mk-hero-img {
-  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: 72vh; object-fit: cover;
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: min(72vh, 34rem); object-fit: cover;
   border-radius: var(--tb-r-card); border: 1px solid var(--tb-line);
   animation: mk-img-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -49,7 +49,7 @@
 @media (min-width: 900px) {
   .mk-hero-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
   .mk-hero-split .mk-hero-visual { margin-top: 0; }
-  .mk-hero-split .mk-hero-img { max-height: 40rem; }
+  .mk-hero-split .mk-hero-img { max-height: 30rem; }
 }
 
 .mk-section { padding-top: 3rem; padding-bottom: 3rem; }
@@ -105,12 +105,12 @@
 .mk-page .mk-hero-img { border: 0; border-radius: 0; }
 .mk-page .mk-badge { background: none; border: 1px solid var(--tb-line); color: var(--tb-ink-2); }
 
-.mk-page .mk-faq { max-width: 48rem; margin-left: 0; }
+.mk-page .mk-faq { max-width: 48rem; }
 .mk-page .mk-faq-item { border-bottom: 0; border-top: 1px solid var(--tb-line); }
 .mk-page .mk-faq-item:last-child { border-bottom: 1px solid var(--tb-line); }
 .mk-page .mk-faq-item summary { list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
 .mk-page .mk-faq-item summary::-webkit-details-marker { display: none; }
 .mk-page .mk-faq-item summary::after { content: '+'; color: var(--tb-ink-3); font-weight: 400; }
 .mk-page .mk-faq-item[open] summary::after { content: '−'; }
-.mk-page .mk-related-card .page-icon { color: var(--tb-ink-2); margin-bottom: 0.4rem; }
-.mk-page .mk-related-card:hover .page-icon { color: var(--tb-ink); }
+.mk-page .mk-related-card .page-icon { color: var(--tb-ink-2); margin-bottom: 0.4rem; transition: color var(--tb-fast) var(--tb-ease), translate 400ms var(--tb-ease); }
+.mk-page .mk-related-card:hover .page-icon { color: var(--tb-ink); translate: 0 -3px; }

@@ -1,0 +1,49 @@
+.fc-loading { padding: 8rem 0 4rem; color: var(--tb-ink-3); }
+.fc-muted { color: var(--tb-ink-3); font-size: 0.88rem; }
+
+.fc-niches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0 2rem;
+}
+.fc-niches a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--tb-line);
+  color: var(--tb-ink);
+  text-decoration: none;
+}
+.fc-niches a:hover span:first-child { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.fc-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2.5rem 2rem;
+}
+.fc-card { border-top: 1px solid var(--tb-line); padding-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.fc-head { display: flex; align-items: center; gap: 0.75rem; }
+.fc-head h3 { margin: 0; font-size: 1rem; font-weight: 500; }
+.fc-head .fc-chip { margin-left: auto; }
+.fc-av {
+  width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--tb-surface); color: var(--tb-ink-2); font-size: 0.8rem; font-weight: 500;
+}
+.fc-av img { width: 100%; height: 100%; object-fit: cover; }
+.fc-chip { border: 1px solid var(--tb-line); border-radius: var(--tb-r-pill); padding: 0.15rem 0.6rem; font-size: 0.75rem; color: var(--tb-ink-2); }
+.fc-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+.fc-posts img, .fc-posts span { aspect-ratio: 1; width: 100%; object-fit: cover; background: var(--tb-surface); }
+.fc-tags { margin: 0; font-size: 0.9rem; color: var(--tb-ink-2); }
+.fc-card p.fc-muted { margin: 0; }
+.fc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--tb-ink-2); margin-top: auto; }
+.fc-foot b { color: var(--tb-ink); font-weight: 500; }
+.fc-foot a { color: var(--tb-ink); text-underline-offset: 0.25em; }
+.fc-join { margin-top: 2rem; text-decoration: none; }
