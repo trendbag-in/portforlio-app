@@ -192,6 +192,19 @@ const PrivacyPolicy = () => {
                             uninstalled or upon request.
                         </li>
                         <li>
+                            <strong>Attribution pixel:</strong> our app adds a Shopify Web Pixel to your
+                            store. It acts only for shoppers who arrive from a TrendBag link carrying a random
+                            tracking code (“tb_click”). For those visits it records the code and the shopping
+                            step reached (landing, product view, add to cart, checkout started, purchase),
+                            plus the order number and order total for purchases. It never collects names,
+                            email addresses, phone numbers or addresses, it is not used for advertising
+                            profiles or sold, and it runs only when the shopper has allowed analytics and
+                            marketing cookies on your store. We use it to show you, and the creator whose
+                            link was used, how much traffic and how many sales that link brought. You can
+                            see it under Settings → Customer events, and it is removed when you uninstall the
+                            app.
+                        </li>
+                        <li>
                             <strong>Compliance webhooks:</strong> we honor Shopify’s mandatory privacy
                             webhooks — “customers/data_request”, “customers/redact”, and “shop/redact” — to
                             fulfill data access and erasure requests from merchants and their customers.
