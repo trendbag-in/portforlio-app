@@ -17,7 +17,6 @@ import Navbar from './components/Navbar';
 import CookieBanner from './components/CookieBanner/CookieBanner';
 import { AtlasIndex, AtlasEntry } from './views/Atlas/Atlas';
 import FindCreators from './views/FindCreators/FindCreators';
-import HeroRead from './views/Home/HeroRead';
 
 import ScrollToTop from './components/ScrollToTop';
 import { useSpotlight } from './hooks/motion';
@@ -77,7 +76,6 @@ function App() {
         <Routes>
           {/* Main Landing Page */}
           <Route path="/" element={<Landing />} />
-          <Route path="/hero-demo" element={<><Navbar /><main id="main" tabIndex={-1}><HeroRead /></main></>} />
           <Route path="/about" element={<About />} />
           <Route path="/atlas" element={<AtlasPage />} />
           <Route path="/atlas/:slug" element={<AtlasPage entry />} />
