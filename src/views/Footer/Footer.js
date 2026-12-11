@@ -38,7 +38,6 @@ const LEGAL_LINKS = [
 
 const SOCIALS = [
   { name: 'Instagram', icon: 'instagram', url: 'https://instagram.com/trendbag.in' },
-  { name: 'Instagram for creators', icon: 'instagram', url: 'https://instagram.com/trendbag.creators' },
   { name: 'X', icon: 'x', url: 'https://x.com/trendbag_in' },
   { name: 'LinkedIn', icon: 'linkedin', url: 'https://linkedin.com/company/trendbag' },
   { name: 'YouTube', icon: 'youtube', url: 'https://youtube.com/@trendbag' }

@@ -8,7 +8,6 @@ import './Wardrobe.css';
 const OUTFITS = [
   { name: 'Beige And White Ease', score: 8.8, verdict: 'Good color and material, but fit could be better.', pieces: [G.beigePolo, G.whiteTrousers, G.brogues] },
   { name: 'Casual Plaid Harmony', score: 8.3, verdict: 'Brown plaid shirt and blue jeans blend well.', pieces: [G.plaidShirt, G.jeans, G.sneakers] },
-  { name: 'Contrast Casual Chic', score: 8.8, verdict: 'Pink kurta and black pants create striking contrast.', pieces: [G.pinkKurta, G.blackTrousers, G.brogues] },
   { name: 'Monochromatic Night Out', score: 7.0, verdict: 'A cohesive, understated dark monochrome look.', pieces: [G.blackPolo, G.blackTrousers, G.sneakers] },
   { name: 'Casual Linen Breeze', score: 6.7, verdict: 'White linen shirt clashes with light wash jeans.', pieces: [G.linenShirt, G.lightJeans, G.sneakers] }
 ];

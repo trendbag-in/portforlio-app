@@ -52,19 +52,19 @@ export default function HeroRead() {
           <a className="hero-action" href={WEB_APP_URL} {...ext}>Open in browser</a>
         </div>
 
-        {looks.length > 1 && (
-          <div className="hr-strip" role="group" aria-label="Choose a look">
-            {looks.map((l, n) => (
+        {/* always rendered at full size, so nothing moves when the looks arrive */}
+        <div className="hr-strip" role="group" aria-label="Choose a look">
+            {looks.length > 1 && looks.map((l, n) => (
               <button key={l.id} type="button" aria-pressed={n === i} onClick={() => setI(n)}
                 className={n === i ? 'is-on' : ''} style={n === i ? { '--hold': `${HOLD}ms` } : undefined}>
                 <img src={l.thumb} alt="" loading="lazy" />
                 <span className="hr-bar" aria-hidden="true" />
               </button>
             ))}
-          </div>
-        )}
+        </div>
       </div>
 
+      {!look && <figure className="hr-read" aria-hidden="true"><div className="hr-photo" /></figure>}
       {look && (
         <figure className="hr-read" data-step={step} key={look.id}>
           <div className="hr-photo">

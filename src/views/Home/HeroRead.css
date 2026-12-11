@@ -22,7 +22,7 @@
 .hr-actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; }
 
 /* thumbnails double as the progress indicator */
-.hr-strip { display: flex; gap: 0.625rem; margin-top: 3.5rem; }
+.hr-strip { display: flex; gap: 0.625rem; margin-top: 3.5rem; min-height: calc(4.25rem * 4 / 3); }
 .hr-strip button {
   position: relative; width: 4.25rem; aspect-ratio: 3 / 4; padding: 0; border: 0; background: none; cursor: pointer;
   opacity: 0.45; transition: opacity var(--tb-fast) var(--tb-ease);
@@ -83,7 +83,7 @@
 .hr-tags a:hover { text-decoration-color: var(--tb-ink); }
 
 @media (max-width: 900px) {
-  .hr { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hr { grid-template-columns: 1fr; gap: 2.5rem; min-height: 0; }
   .hr-read { grid-template-columns: 1fr; }
   .hr-photo { max-height: none; }
   .hr-meta { grid-template-columns: 1fr 1fr; }
