@@ -1,29 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Logo from '../Logo';
-import { PERSONA_NAV, usePersona } from '../../hooks/persona';
+import { useHome, PLAY_URL } from '../../hooks/home';
 import { canRemember } from '../../hooks/consent';
 import './Navbar.css';
 
 // Real pages (crawlable URLs), next to the in-page section links. Plain links: these are static pages.
 const ROUTE_LINKS = [
+  { to: '/atlas', label: 'Atlas' },
   { to: '/brands', label: 'For brands' },
   { to: '/creators', label: 'For creators' }
 ];
 
 // minimal: landing pages (/brands, /creators…) drop the home page's section links and use
 // the page's own CTA, so Instagram bio traffic sees one path forward.
-const Navbar = ({ minimal = false, cta }) => {
-  const persona = usePersona();
+const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL } }) => {
+  const home = useHome();
   const NAV_ITEMS = minimal
     ? [{ id: 'contact', label: 'Contact' }]
     : [
-        { id: 'hero', label: 'Home' },
-        ...PERSONA_NAV[persona],
-        { id: 'about-us', label: 'About' },
-        { id: 'contact', label: 'Contact' }
+        ...(home?.theme ? [{ id: 'theme', label: 'Theme' }] : []),
+        { id: 'looks', label: 'Looks' }
       ];
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('');
   const [theme, setTheme] = useState('light');
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -50,21 +49,21 @@ const Navbar = ({ minimal = false, cta }) => {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  // Highlight whichever section is currently under the top bar.
+  // Highlight the section under the top bar: the lowest one whose top has passed it.
   useEffect(() => {
     const onScroll = () => {
-      // Landing pages have no 'Home' section, so nothing is active until Contact is reached.
-      let current = minimal ? '' : NAV_ITEMS[0].id;
+      let current = '';
+      let best = -Infinity;
       for (const { id } of NAV_ITEMS) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 120) current = id;
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= 120 && top > best) [current, best] = [id, top];
       }
       setActiveSection(current);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [persona]);
+  }, [minimal, home]);
 
   const goToSection = (sectionId) => {
     setMenuOpen(false);
@@ -101,7 +100,7 @@ const Navbar = ({ minimal = false, cta }) => {
             </button>
           ))}
           {ROUTE_LINKS.map((l) => (
-            <a key={l.to} href={l.to} className={`navbar-link ${location.pathname === l.to ? 'is-active' : ''}`}>
+            <a key={l.to} href={l.to} className={`navbar-link ${location.pathname.startsWith(l.to) ? 'is-active' : ''}`}>
               {l.label}
             </a>
           ))}
@@ -121,12 +120,10 @@ const Navbar = ({ minimal = false, cta }) => {
             )}
           </button>
 
-          {cta && cta.href.startsWith('http') ? (
+          {cta.href.startsWith('http') ? (
             <a className="navbar-cta" href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}</a>
           ) : (
-            <button className="navbar-cta" onClick={() => goToSection('contact')}>
-              {cta ? cta.label : 'Book a demo'}
-            </button>
+            <button className="navbar-cta" onClick={() => goToSection('contact')}>{cta.label}</button>
           )}
 
           <button

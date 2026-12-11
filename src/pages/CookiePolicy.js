@@ -69,11 +69,6 @@ const CookiePolicy = () => {
                                 <strong>Theme</strong> (<code>theme</code>, local storage on trendbag.in): whether
                                 you picked light or dark mode.
                             </li>
-                            <li>
-                                <strong>Who you are here as</strong> (<code>tb-persona</code>, local storage on
-                                trendbag.in): whether you picked shopper, creator or brand, so the page opens on
-                                your sections next time.
-                            </li>
                         </ul>
 
                         <p><strong>Diagnostics.</strong> The TrendBag app reports crashes and errors to our

@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import RevealOnScroll from '../../components/RevealOnScroll/RevealOnScroll';
 import Icon from '../../components/Icon';
-import { usePersona } from '../../hooks/persona';
 import './Contact.css';
 
 const API_BASE = process.env.REACT_APP_API_BASE || 'https://api.trendbag.in';
@@ -31,11 +30,8 @@ const EXTRA = {
 };
 
 // defaultRole pins the role chip on pages that already know the visitor (/brands, /creators).
-const Contact = ({ defaultRole }) => {
-  const picked = usePersona();
-  const persona = defaultRole || picked;
-  const [role, setRole] = useState(persona);
-  useEffect(() => setRole(persona), [persona]);
+const Contact = ({ defaultRole = 'shopper' }) => {
+  const [role, setRole] = useState(defaultRole);
   const [formData, setFormData] = useState({ name: '', email: '', store: '', handle: '' });
   const [answers, setAnswers] = useState({});
   const isBrand = role === 'brand';

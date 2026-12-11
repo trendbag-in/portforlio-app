@@ -1,7 +1,7 @@
-// The visitor's storage choice: 'all' lets the site remember preferences (theme, persona)
+// The visitor's storage choice: 'all' lets the site remember preferences (the theme)
 // on this device; 'essential' keeps only this choice itself. null = not asked yet.
 const KEY = 'tb-consent';
-const PREF_KEYS = ['theme', 'tb-persona'];
+const PREF_KEYS = ['theme'];
 export const OPEN_EVENT = 'tb-consent-open';
 
 export const getConsent = () => {

@@ -1,9 +1,14 @@
 [
   {
     "path": "/",
-    "title": "TrendBag: Fashion Creators, Brands and Shoppers",
-    "description": "TrendBag brings Indian fashion together: brands brief creators for UGC Reels, creators get paid per video, and shoppers style their closet with an AI stylist.",
+    "title": "TrendBag: looks, aesthetics and Theme of the week",
+    "description": "Real outfits posted by people across India, each read for its pieces, aesthetic mix and colours. Enter Theme of the week and explore the Atlas of styles.",
     "image": "/logo1200.png"
+  },
+  {
+    "path": "/about",
+    "title": "About TrendBag",
+    "description": "Why TrendBag exists: India-first fashion where creators shape taste, brands make the pieces, and every look links to what is in it."
   },
   {
     "path": "/privacy",

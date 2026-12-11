@@ -53,27 +53,7 @@ export function useCycle(n, ms, paused = false) {
   return [i, setI];
 }
 
-const TILT_VARS = ['--rx', '--ry', '--gx', '--gy'];
-
-// Mouse-only pointer tilt: writes --rx/--ry (deg) and --gx/--gy (glare position) on the element.
-export const tilt = {
-  onPointerMove(e) {
-    if (e.pointerType !== 'mouse') return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty('--rx', `${((0.5 - y) * 10).toFixed(2)}deg`);
-    el.style.setProperty('--ry', `${((x - 0.5) * 12).toFixed(2)}deg`);
-    el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
-    el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
-  },
-  onPointerLeave(e) {
-    TILT_VARS.forEach((v) => e.currentTarget.style.removeProperty(v));
-  }
-};
-
-export const SPOTLIGHT = '.tb-tile, .cx-store, .term-card, .stack-card, .persona-card';
+export const SPOTLIGHT = '.tb-tile, .term-card';
 
 // Mouse-only: writes the pointer position relative to each on-screen card as --mx/--my,
 // once per frame, so nearby card edges catch the light.

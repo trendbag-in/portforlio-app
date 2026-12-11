@@ -256,14 +256,18 @@ function navHtml(p, byPath) {
   const word = (href, label) => `<div class="nav__item"><a class="nav__link" href="${href}"${href === p.path ? ' aria-current="page"' : ''}>${label}</a></div>`;
   return `<header class="nav"><div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="/">${LOGO(24)}TrendBag</a>
+    <a class="nav__logo" href="/">${LOGO(26)}TrendBag</a>
     <nav class="nav__links" aria-label="Main">
+      ${word('/#looks', 'Looks')}${word('/atlas', 'Atlas')}
       <div class="nav__item"><a class="nav__link" href="#platform-menu">Platform <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu" id="platform-menu"><div class="wrap grid">${card('/platform/briefs', 'blazer')}${card('/platform/attribution', 'polo')}${card('/platform/creator-intelligence', 'pillar')}</div></div>
       </div>
-      ${word('/brands', 'Brands')}${word('/creators', 'Creators')}${word('/creator-audit', 'Audit')}${word(faqHref(p), 'Questions')}
+      ${word('/brands', 'For brands')}${word('/creators', 'For creators')}
     </nav>
-    <div class="nav__actions">${cta(p, '')}</div>
+    <div class="nav__actions">
+      <button class="tb-theme-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      ${cta(p, '')}
+    </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div></header>`;
 }
@@ -605,7 +609,7 @@ function footerHtml(p, byPath) {
         ${col('Platform', [['Briefs', '/platform/briefs'], ['Product seeding', '/platform/product-seeding'], ['Attribution', '/platform/attribution'], ['Creator intelligence', '/platform/creator-intelligence'], ['Partnership ads', '/platform/partnership-ads']])}
         ${col('Brands', [['For brands', '/brands'], ['Find creators', '/find-creators'], ['Creator audit', '/creator-audit']])}
         ${col('Creators', [['For creators', '/creators'], ['Open the app', 'https://app.trendbag.in']])}
-        ${col('Company', [['About', '/#about-us'], ['Questions', faqHref(p)], ['team@trendbag.in', 'mailto:team@trendbag.in']])}
+        ${col('Company', [['About', '/about'], ['Questions', faqHref(p)], ['team@trendbag.in', 'mailto:team@trendbag.in']])}
       </div>
       <div class="footer__legal">
         <span>&copy; ${new Date().getFullYear()} TrendBag</span><span class="tb-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span>
@@ -654,30 +658,47 @@ function render(p, { headTags, byPath }) {
 function shell(p, { headTags, byPath, body, moments, grow = {}, hero }) {
   const kitCss = ['system.css', 'ui/cards.css', 'motion/motion.css', 'backgrounds/backgrounds.css', 'layout/layout.css', 'icons/icon.css', 'ui/base.css', 'ui/window/fragment.css', 'layout/demo.css'];
   return phoneGrow(`<!doctype html>
-<html lang="en-IN" data-api="${esc(process.env.REACT_APP_API_BASE || 'https://api.trendbag.in')}" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
+<html lang="en-IN" data-theme="light" data-api="${esc(process.env.REACT_APP_API_BASE || 'https://api.trendbag.in')}" data-type="editorial" data-radius="soft" data-ground="paper" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${headTags}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f7f7f5">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="site-kind" content="editorial">
+<meta name="page-type" content="editorial">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 ${kitCss.map((c) => `<link rel="stylesheet" href="/assets/${c}">`).join('\n')}
 <style>
 :root {
-  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #0a0a0a; --p-muted: #686868;
-  --p-accent: #d0106f; --p-accent-ink: #f7f7f5; --p-action: #d0106f; --p-action-ink: #f7f7f5;
-  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f7f7f5; --p-inv-muted: #929291;
-  --p-inv-accent: #d0106f; --p-inv-accent-ink: #f7f7f5; --p-inv-action: #d0106f; --p-inv-action-ink: #f7f7f5;
-  --font-display: "Familjen Grotesk", system-ui, sans-serif;
-  --font-text: "Familjen Grotesk", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --p-bg: #FFFFFF; --p-surface: #F5F5F5; --p-ink: #0A0A0A; --p-muted: #737373;
+  --p-accent: #0A0A0A; --p-accent-ink: #FFFFFF; --p-action: #0A0A0A; --p-action-ink: #FFFFFF;
+  --p-inv-bg: #000000; --p-inv-surface: #111111; --p-inv-ink: #F5F5F5; --p-inv-muted: #858585;
+  --p-inv-accent: #F5F5F5; --p-inv-accent-ink: #000000; --p-inv-action: #F5F5F5; --p-inv-action-ink: #000000;
+  --bg: #FFFFFF; --surface: #F5F5F5; --card: #F5F5F5; --ink: #0A0A0A; --muted: #737373;
+  --accent: #0A0A0A; --accent-ink: #FFFFFF; --action: #0A0A0A; --action-ink: #FFFFFF;
+  --line: rgba(0, 0, 0, 0.12);
+  --u-accent: #0A0A0A; --u-accent-ink: #FFFFFF;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-text: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
   --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.03em;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --p-bg: #000000; --p-surface: #111111; --p-ink: #F5F5F5; --p-muted: #858585;
+  --p-accent: #F5F5F5; --p-accent-ink: #000000; --p-action: #F5F5F5; --p-action-ink: #000000;
+  --bg: #000000; --surface: #111111; --card: #111111; --ink: #F5F5F5; --muted: #858585;
+  --accent: #F5F5F5; --accent-ink: #000000; --action: #F5F5F5; --action-ink: #000000;
+  --line: rgba(255, 255, 255, 0.14);
+  --u-bg: #0D0D0D; --u-fill: #151515; --u-fill-2: #1E1E1E; --u-fill-3: #2A2A2A;
+  --u-ink: #F5F5F5; --u-text-2: #B8B8B8; --u-muted: #858585;
+  --u-line: rgba(255, 255, 255, 0.12); --u-line-2: rgba(255, 255, 255, 0.2);
+  --u-border: rgba(255, 255, 255, 0.14); --u-accent: #F5F5F5; --u-accent-ink: #000000;
 }
 </style>
 <link rel="stylesheet" href="/lp/landing.css">
@@ -689,14 +710,12 @@ ${kitCss.map((c) => `<link rel="stylesheet" href="/assets/${c}">`).join('\n')}
 <link rel="modulepreload" href="/assets/moments/moments.js"><link rel="modulepreload" href="/assets/moments/lib.js">${moments.map((m) => `<link rel="modulepreload" href="/assets/moments/${m}/moment.js">`).join('')}
 </head>
 <body>
-<!-- type: software (site-kind software): TrendBag sells creator-marketing software to Indian fashion brands on Shopify, and paid UGC work to creators
-     deal: hero ${hero}, nav nav-cards, close close-word, footer footer-columns, rhythm space, buttons pill, mark: the client's logo, ground sky, palette brand (#F7F7F5 / #EBEBE8 / #0A0A0A / #D0106F), type familjen
-     moments: ${moments.join(', ')} -->
 ${navHtml(p, byPath)}
 <main id="top">
 ${body.join('\n')}
 </main>
 ${footerHtml(p, byPath)}
+<script>(function(){var b=document.querySelector('[data-theme-toggle]');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem('theme',d);}catch(e){}});})();</script>
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>

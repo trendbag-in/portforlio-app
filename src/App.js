@@ -1,18 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import {
-  ThesisView,
-  PersonaView,
-  CreatorView,
-  BrandView,
-  WardrobeView,
-  TripView,
-  AestheticsView,
-  LookbookView,
-  AboutUsView,
-  ContactView,
-  FooterView
-} from './views';
+import { HomeView, AboutUsView, ContactView, FooterView } from './views';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import CommunityGuidelines from './pages/CommunityGuidelines';
@@ -26,43 +14,42 @@ import MarketingPage from './pages/Marketing/MarketingPage';
 import RouteSeo from './pages/Marketing/RouteSeo';
 import { PAGES } from './content/pages';
 import Navbar from './components/Navbar';
-import ScrollProgress from './components/ScrollProgress/ScrollProgress';
 import CookieBanner from './components/CookieBanner/CookieBanner';
-import Marquee from './components/Marquee/Marquee';
-import Intro from './components/Intro/Intro';
+import { AtlasIndex, AtlasEntry } from './views/Atlas/Atlas';
 
 import ScrollToTop from './components/ScrollToTop';
-import { usePersona } from './hooks/persona';
 import { useSpotlight } from './hooks/motion';
 
-// The landing page: everyone gets the hero and the picker, then their own sections.
-const Landing = () => {
-  const persona = usePersona();
-  return (
-    <>
-      <Intro />
-      <Navbar />
-      <main id="main" tabIndex={-1}>
-        <PersonaView />
-        {persona === 'shopper' && (
-          <>
-            <WardrobeView />
-            <TripView />
-            <AestheticsView />
-          </>
-        )}
-        {persona === 'creator' && <CreatorView />}
-        {persona === 'brand' && <BrandView />}
-        <LookbookView />
-        <Marquee />
-        <ThesisView />
-        <AboutUsView />
-        <ContactView />
-      </main>
-      <FooterView />
-    </>
-  );
-};
+const Landing = () => (
+  <>
+    <Navbar />
+    <main id="main" tabIndex={-1}>
+      <HomeView />
+    </main>
+    <FooterView />
+  </>
+);
+
+const About = () => (
+  <>
+    <Navbar />
+    <main id="main" tabIndex={-1}>
+      <AboutUsView />
+      <ContactView />
+    </main>
+    <FooterView />
+  </>
+);
+
+const AtlasPage = ({ entry }) => (
+  <>
+    <Navbar />
+    <main id="main" tabIndex={-1}>
+      {entry ? <AtlasEntry /> : <AtlasIndex />}
+    </main>
+    <FooterView />
+  </>
+);
 
 // Legal pages have no <main>; their heading is the start of the content there.
 // the bio aliases land on the static marketing pages with a full load (a client route would render MarketingPage)
@@ -88,10 +75,12 @@ function App() {
       <RouteSeo />
       <div className="App">
         <a href="#main" className="skip-link" onClick={skipToContent}>Skip to content</a>
-        <ScrollProgress />
         <Routes>
           {/* Main Landing Page */}
           <Route path="/" element={<Landing />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/atlas" element={<AtlasPage />} />
+          <Route path="/atlas/:slug" element={<AtlasPage entry />} />
 
           {/* Privacy Policy Page */}
           <Route path="/privacy" element={<PrivacyPolicy />} />

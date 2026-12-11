@@ -8,93 +8,91 @@
  * DESIGN.md reserves the brand swatch #5A31F4 for exactly this kind of surface.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Schibsted+Grotesk:wght@400;500;600&display=swap');
 
 :root {
   color-scheme: light;
 
-  /* Neutral planes */
-  /* Two quiet colours (off-white, near-black) and one loud (fashion pink), kept to
-     buttons, labels and active states. Brand violet lives only in the logo. */
-  --tb-paper: #F7F7F5;
-  --tb-surface: #EBEBE8;
-  --tb-raised: #E2E2DE;
-  --tb-plate: #D9D9D4;
-  --tb-card-fill: rgba(10, 10, 10, 0.04);
+  /* Neutral planes — pure white in light mode, pure black in dark mode. Photos carry all colour. */
+  --tb-paper: #FFFFFF;
+  --tb-surface: #F5F5F5;
+  --tb-raised: #EFEFEF;
+  --tb-plate: #E6E6E6;
+  --tb-card-fill: rgba(0, 0, 0, 0.03);
 
-  /* Ink ramp — carries all hierarchy that colour would otherwise carry */
+  /* Ink ramp — carries all hierarchy */
   --tb-ink: #0A0A0A;
-  --tb-ink-2: #3D3D3D;
-  --tb-ink-3: #686868;
+  --tb-ink-2: #3F3F3F;
+  --tb-ink-3: #737373;
 
-  /* The one accent, split by role so both halves clear AA */
-  --tb-accent: #D0106F;
-  --tb-accent-ink: #BF0B64;
-  --tb-accent-press: #B00D5E;
+  /* Monochrome interactive ink */
+  --tb-accent: #0A0A0A;
+  --tb-accent-ink: #0A0A0A;
+  --tb-accent-press: #3F3F3F;
   --tb-on-accent: #FFFFFF;
-  --tb-accent-muted: rgba(208, 16, 111, 0.10);
+  --tb-accent-muted: rgba(0, 0, 0, 0.06);
   --tb-brand: #5A31F4;
 
-  --tb-line: rgba(10, 10, 10, 0.09);
-  --tb-scrim: rgba(10, 10, 11, 0.55);
-  --tb-glass: rgba(247, 247, 245, 0.72);
+  --tb-line: rgba(0, 0, 0, 0.12);
+  --tb-line-strong: rgba(0, 0, 0, 0.28);
+  --tb-scrim: rgba(0, 0, 0, 0.55);
+  --tb-glass: rgba(255, 255, 255, 0.96);
 
-  /* Faint by design — a heavy shadow reads as dirt on a light ground */
+  /* Faint elevation */
   --tb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --tb-shadow-md: 0 2px 0.3125rem rgba(0, 0, 0, 0.06);
-  --tb-shadow-lg: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.09);
+  --tb-shadow-lg: 0 1rem 2.5rem rgba(0, 0, 0, 0.12);
 
-  /* Same type as the /lp kit pages (public/assets/system.css): Familjen Grotesk
-     for everything, IBM Plex Mono for labels and step numbers. */
-  --tb-display: 'Familjen Grotesk', system-ui, sans-serif;
-  --tb-display-opsz: normal;
-  --tb-sans: 'Familjen Grotesk', system-ui, sans-serif;
-  --tb-label: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --tb-tracking: -0.03em;
+  /* Display + text pair: Newsreader (optical-size editorial serif) + Schibsted Grotesk */
+  --tb-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --tb-display-opsz: auto;
+  --tb-sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  --tb-label: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  --tb-hindi: 'Schibsted Grotesk', system-ui, sans-serif;
+  --tb-tracking: -0.025em;
 
   /* Shape */
-  --tb-r-xs: 0.5rem;
-  --tb-r-sm: 0.75rem;
-  --tb-r-tile: 1rem;
-  --tb-r-card: 1.25rem;
-  --tb-r-sheet: 1.75rem;
+  --tb-r-xs: 2px;
+  --tb-r-sm: 2px;
+  --tb-r-tile: 2px;
+  --tb-r-card: 3px;
+  --tb-r-sheet: 4px;
   --tb-r-pill: 62.4375rem;
 
   /* Motion */
-  --tb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --tb-fast: 160ms;
-  --tb-normal: 260ms;
-  --tb-slow: 600ms;
+  --tb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --tb-fast: 180ms;
+  --tb-normal: 320ms;
+  --tb-slow: 680ms;
 }
 
-/* The footer is the near-black band in both themes, so it reuses the dark tokens. */
-[data-theme='dark'],
-.footer {
+[data-theme='dark'] {
   color-scheme: dark;
-  --tb-paper: #0A0A0A;
-  --tb-surface: #141414;
-  --tb-raised: #1D1D1D;
-  --tb-plate: #242424;
-  --tb-card-fill: rgba(245, 245, 243, 0.06);
+  --tb-paper: #000000;
+  --tb-surface: #111111;
+  --tb-raised: #191919;
+  --tb-plate: #222222;
+  --tb-card-fill: rgba(255, 255, 255, 0.05);
 
-  --tb-ink: #F5F5F3;
-  --tb-ink-2: #B8B8B2;
-  --tb-ink-3: #8C8C86;
+  --tb-ink: #F5F5F5;
+  --tb-ink-2: #B8B8B8;
+  --tb-ink-3: #858585;
 
-  --tb-accent: #FF5CA8;
-  --tb-accent-ink: #FF5CA8;
-  --tb-accent-press: #FF7BB8;
-  --tb-on-accent: #0A0A0A;
-  --tb-accent-muted: rgba(255, 92, 168, 0.14);
+  --tb-accent: #F5F5F5;
+  --tb-accent-ink: #F5F5F5;
+  --tb-accent-press: #C8C8C8;
+  --tb-on-accent: #000000;
+  --tb-accent-muted: rgba(255, 255, 255, 0.08);
 
-  --tb-line: rgba(245, 245, 243, 0.10);
+  --tb-line: rgba(255, 255, 255, 0.14);
+  --tb-line-strong: rgba(255, 255, 255, 0.32);
   --tb-scrim: rgba(0, 0, 0, 0.60);
-  --tb-glass: rgba(10, 10, 10, 0.72);
+  --tb-glass: rgba(0, 0, 0, 0.96);
 
-  /* Dark inverts elevation to a deeper shadow, never a black-on-black flatten */
   --tb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
   --tb-shadow-md: 0 2px 0.3125rem rgba(0, 0, 0, 0.50);
-  --tb-shadow-lg: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.60);
+  --tb-shadow-lg: 0 1.25rem 3rem rgba(0, 0, 0, 0.65);
 }
 
 
@@ -200,9 +198,7 @@
 }
 
 .tb-glass {
-  background: var(--tb-glass);
-  backdrop-filter: blur(1.25rem);
-  -webkit-backdrop-filter: blur(1.25rem);
+  background: var(--tb-paper);
 }
 
 /* The one place pure white text is allowed: over a scrim on a photograph */
@@ -429,34 +425,13 @@
 
 /* ---------- Editorial finish ---------- */
 
-/* Film grain over everything, so flat fills read like print. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  pointer-events: none;
-  opacity: 0.03;
-  /* Own layer, no blend mode: a full-screen blended overlay re-composites every scrolled frame. */
-  transform: translateZ(0);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-[data-theme='dark'] body::after {
-  opacity: 0.035;
-  filter: invert(1);
-}
-
 /* Cursor spotlight: card edges light up near the pointer (see useSpotlight). */
 .tb-tile {
   position: relative;
 }
 
 .tb-tile::before,
-.cx-store::before,
-.term-card::before,
-.stack-card::before,
-.persona-card::before {
+.term-card::before {
   content: '';
   position: absolute;
   inset: 0;

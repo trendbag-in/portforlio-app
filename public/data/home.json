@@ -1,0 +1,878 @@
+{
+ "generated_at": "2026-12-10T19:02:30.226Z",
+ "theme": null,
+ "looks": [
+  {
+   "id": "102344867975172099",
+   "image": "https://assets.trendbag.in/ootd/e562fd0d-d6fb-424b-b87a-ed5dd8c095ea.jpg",
+   "title": "Ancient Charm, Modern Grace",
+   "summary": "The simple creamy white saree with a vibrant deep red border creates a striking yet elegant traditional look.",
+   "color_story": "Crisp creamy white with a striking deep red accent, creating a warm, traditional palette.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102344867975172099",
+   "aesthetics": [
+    {
+     "slug": "ethnic-traditional",
+     "name": "Ethnic Traditional",
+     "weight": 50
+    },
+    {
+     "slug": "minimalist",
+     "name": "Minimalist",
+     "weight": 30
+    },
+    {
+     "slug": "indian-formal",
+     "name": "Indian Formal",
+     "weight": 20
+    }
+   ],
+   "palette": [
+    {
+     "name": "Off white",
+     "hex": "#F1EEF1",
+     "percentage": 64
+    },
+    {
+     "name": "Light gray",
+     "hex": "#D8C6C5",
+     "percentage": 36
+    }
+   ],
+   "garments": [
+    {
+     "name": "Women's White Saree",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/c2a2854f-cf4c-4901-8cee-37bb5b629d16.jpg",
+     "note": "The plain creamy white fabric provides a clean, soft base, allowing the deep red border to make a statement.",
+     "point": {
+      "x": 0.4,
+      "y": 0.6
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102419446894596096",
+   "image": "https://assets.trendbag.in/ootd/61acb212-19fa-4bab-afe8-a619d1cc3d92.jpg",
+   "title": "Embroidered Evening Comfort",
+   "summary": "An embroidered maroon kurti pairs with off-white palazzo pants for a comfortable, traditionally inspired evening ensemble.",
+   "color_story": "A deep, rich maroon accented by delicate cream embroidery and soft off-white.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102419446894596096",
+   "aesthetics": [
+    {
+     "slug": "ethnic-traditional",
+     "name": "Ethnic Traditional",
+     "weight": 40
+    },
+    {
+     "slug": "kurta-casual",
+     "name": "Kurta Casual",
+     "weight": 35
+    },
+    {
+     "slug": "pastel-ethnic",
+     "name": "Pastel Ethnic",
+     "weight": 25
+    }
+   ],
+   "palette": [
+    {
+     "name": "Black",
+     "hex": "#3E0F13",
+     "percentage": 68
+    },
+    {
+     "name": "Maroon",
+     "hex": "#800000",
+     "percentage": 16
+    },
+    {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "percentage": 16
+    }
+   ],
+   "garments": [
+    {
+     "name": "Women's Embroidered Maroon Tunic Top",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/a4b1b6ac-6088-4a5e-b1dd-d5d0fb0364a7.jpg",
+     "note": "The deep maroon kurti features intricate cream embroidery across the yoke and sleeves, adding a lovely traditional detail.",
+     "point": {
+      "x": 0.56,
+      "y": 0.52
+     }
+    },
+    {
+     "name": "Women's Light Blue Jeans",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/35e561df-52b8-4416-8ea0-c7d04bec18d5.jpg",
+     "note": "The flowing off-white palazzo pants provide a relaxed, comfortable base, pairing well with the kurti's length.",
+     "point": {
+      "x": 0.57,
+      "y": 0.82
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102395447087108096",
+   "image": "https://assets.trendbag.in/ootd/84847218-65ff-4f53-a3f4-d4c5923547c5.jpg",
+   "title": "White Linen, Black Relaxed",
+   "summary": "The oversized white linen shirt and relaxed black trousers create a comfortable, minimalist look for warm weather.",
+   "color_story": "A simple contrast of crisp white and deep black, lending a clean, graphic feel.",
+   "handle": "singhvishwejeet04",
+   "href": "https://share.trendbag.in/ootd/102395447087108096",
+   "aesthetics": [
+    {
+     "slug": "minimalist",
+     "name": "Minimalist",
+     "weight": 40
+    },
+    {
+     "slug": "resort-wear",
+     "name": "Resort Wear",
+     "weight": 30
+    },
+    {
+     "slug": "scandi-minimal",
+     "name": "Scandi Minimal",
+     "weight": 30
+    }
+   ],
+   "palette": [
+    {
+     "name": "Lavender",
+     "hex": "#E4E6F1",
+     "percentage": 54
+    },
+    {
+     "name": "Black",
+     "hex": "#060608",
+     "percentage": 46
+    }
+   ],
+   "garments": [
+    {
+     "name": "Men's White Shirt",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/0fb5273b-0596-401e-bd5e-242aa14f75b7.jpg",
+     "note": "The relaxed fit and rolled sleeves give a breezy, unbuttoned feel, perfect for a warm day.",
+     "point": {
+      "x": 0.48,
+      "y": 0.37
+     }
+    },
+    {
+     "name": "Men's Black Wide-Leg Pants",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/d661781f-fce7-473b-8b83-9150af6bb19c.jpg",
+     "note": "The loose cut of the trousers balances the volume of the shirt and maintains a comfortable, easy aesthetic.",
+     "point": {
+      "x": 0.42,
+      "y": 0.78
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102075723681796100",
+   "image": "https://assets.trendbag.in/ootd/df1c1997-239e-4e94-a254-c1deaf0f91a9.jpg",
+   "title": "Sunset Floral Beach Dress",
+   "summary": "A floral strappy mini dress with a contrasting hem pairs casually with bright red flip-flops for a beach outing.",
+   "color_story": "Warm cream and mauve florals with a deep purple border and vibrant red footwear.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102075723681796100",
+   "aesthetics": [
+    {
+     "slug": "beachwear",
+     "name": "Beachwear",
+     "weight": 40
+    },
+    {
+     "slug": "resort-wear",
+     "name": "Resort Wear",
+     "weight": 30
+    },
+    {
+     "slug": "floral-romantic",
+     "name": "Floral Romantic",
+     "weight": 20
+    },
+    {
+     "slug": "tribal-boho",
+     "name": "Tribal Boho",
+     "weight": 10
+    }
+   ],
+   "palette": [
+    {
+     "name": "Dark Purple",
+     "hex": "#583C4F",
+     "percentage": 47
+    },
+    {
+     "name": "Cream",
+     "hex": "#F0E6DD",
+     "percentage": 35
+    },
+    {
+     "name": "Mauve Pink",
+     "hex": "#CC99A3",
+     "percentage": 18
+    }
+   ],
+   "garments": [
+    {
+     "name": "Women's Floral and Printed Dress",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/c139a6b4-cc46-42e3-b976-dcb5a6668b0b.jpg",
+     "note": "",
+     "point": {
+      "x": 0.48,
+      "y": 0.5
+     }
+    },
+    {
+     "name": "Women's Red Flip-Flop Sandals",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/f2c5f694-1208-492b-9b83-88bb8173eb06.jpg",
+     "note": "",
+     "point": {
+      "x": 0.39,
+      "y": 0.92
+     }
+    },
+    {
+     "name": "Unisex Black Sunglasses",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/6b5056a3-cf48-4525-8e06-64115a25e2da.jpg",
+     "note": "",
+     "point": {
+      "x": 0.56,
+      "y": 0.33
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "119331920429043712",
+   "image": "https://assets.trendbag.in/ootd/522b00da-f480-4074-959b-381905ff9221.jpg",
+   "title": "Crimson & Coal Contrast",
+   "summary": "The vibrant red shirt, dark black trousers, and brown shoes form a simple yet striking, put-together look.",
+   "color_story": "Bright red with classic black and warm brown accents.",
+   "handle": "singhvishwejeet04",
+   "href": "https://share.trendbag.in/ootd/119331920429043712",
+   "aesthetics": [
+    {
+     "slug": "smart-casual",
+     "name": "Smart Casual",
+     "weight": 40
+    },
+    {
+     "slug": "minimalist",
+     "name": "Minimalist",
+     "weight": 30
+    },
+    {
+     "slug": "college-casual",
+     "name": "College Casual",
+     "weight": 30
+    }
+   ],
+   "palette": [
+    {
+     "name": "Black",
+     "hex": "#080604",
+     "percentage": 68
+    },
+    {
+     "name": "Red",
+     "hex": "#FF0000",
+     "percentage": 16
+    },
+    {
+     "name": "Burgundy",
+     "hex": "#5C0709",
+     "percentage": 16
+    }
+   ],
+   "garments": [
+    {
+     "name": "Men's Red Shirt",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/7847df4b-3c7e-418b-8660-de71fa901628.jpg",
+     "note": "The bright red shirt is a great color choice for his warm skin tone, providing a vibrant pop.",
+     "point": {
+      "x": 0.56,
+      "y": 0.51
+     }
+    },
+    {
+     "name": "Men's Black Trousers",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/36fd09c7-a1d5-44ce-a6ac-237b00cb5833.jpg",
+     "note": "The black trousers provide a solid, grounding base, with a comfortable and appropriate fit.",
+     "point": {
+      "x": 0.58,
+      "y": 0.72
+     }
+    },
+    {
+     "name": "Men's Brown Loafers",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/7533a7e6-27c8-45ac-b762-b7bd687fb3d1.jpg",
+     "note": "The slim black belt cinches the waist neatly and blends well with the trousers.",
+     "point": {
+      "x": 0.65,
+      "y": 0.94
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102647927410692096",
+   "image": "https://assets.trendbag.in/ootd/ae472f06-90d2-4415-aef5-9867069cd295.jpg",
+   "title": "Relaxed Temple Tourist",
+   "summary": "The light blue pinstripe shirt and khaki drawstring pants create a breezy, comfortable look for sightseeing.",
+   "color_story": "A fresh blend of light blue and white stripes paired with earthy khaki, accented by black and vibrant primary colors.",
+   "handle": "rishi",
+   "href": "https://share.trendbag.in/ootd/102647927410692096",
+   "aesthetics": [
+    {
+     "slug": "college-casual",
+     "name": "College Casual",
+     "weight": 35
+    },
+    {
+     "slug": "resort-wear",
+     "name": "Resort Wear",
+     "weight": 30
+    },
+    {
+     "slug": "normcore",
+     "name": "Normcore",
+     "weight": 20
+    },
+    {
+     "slug": "earthy-organic",
+     "name": "Earthy Organic",
+     "weight": 15
+    }
+   ],
+   "palette": [
+    {
+     "name": "Khaki",
+     "hex": "#A97C68",
+     "percentage": 40
+    },
+    {
+     "name": "Light blue",
+     "hex": "#0000FF",
+     "percentage": 30
+    },
+    {
+     "name": "Black",
+     "hex": "#000000",
+     "percentage": 30
+    }
+   ],
+   "garments": [
+    {
+     "name": "Men's Striped Light Blue Shirt",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/68bdf840-43d4-4dea-88f9-9616fd9d85f3.jpg",
+     "note": "The rolled sleeves and open top button give this classic shirt a perfect relaxed vibe for warm weather.",
+     "point": {
+      "x": 0.48,
+      "y": 0.48
+     }
+    },
+    {
+     "name": "Men's Beige Trousers",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/f68fe109-8770-4e7c-8abf-44aa23caa92d.jpg",
+     "note": "Their relaxed fit and neutral color ground the outfit, providing comfort and a natural aesthetic.",
+     "point": {
+      "x": 0.39,
+      "y": 0.82
+     }
+    },
+    {
+     "name": "Men's Black Sunglasses",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/9d5858ef-793a-4abe-a789-9e8345c238ba.jpg",
+     "note": "The square-framed dark sunglasses add a cool, practical element that suits the outdoor setting.",
+     "point": {
+      "x": 0.59,
+      "y": 0.275
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102371426308100099",
+   "image": "https://assets.trendbag.in/ootd/9a7b035e-1a6b-4231-9dfc-2b4b5caf25dc.jpg",
+   "title": "Relaxed Temple Style",
+   "summary": "A comfortable deep red embroidered kurta and light wash wide-leg jeans create a relaxed, casual look.",
+   "color_story": "Deep red, light blue, and white embroidery form a soft, earthy palette.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102371426308100099",
+   "aesthetics": [
+    {
+     "slug": "kurta-casual",
+     "name": "Kurta Casual",
+     "weight": 40
+    },
+    {
+     "slug": "college-casual",
+     "name": "College Casual",
+     "weight": 30
+    },
+    {
+     "slug": "ethnic-traditional",
+     "name": "Ethnic Traditional",
+     "weight": 20
+    },
+    {
+     "slug": "boho",
+     "name": "Boho",
+     "weight": 10
+    }
+   ],
+   "palette": [
+    {
+     "name": "Burgundy",
+     "hex": "#74222F",
+     "percentage": 54
+    },
+    {
+     "name": "Light Denim Blue",
+     "hex": "#84A4C4",
+     "percentage": 24
+    },
+    {
+     "name": "Gray",
+     "hex": "#5C7289",
+     "percentage": 21
+    }
+   ],
+   "garments": [
+    {
+     "name": "Women's Embroidered Maroon Tunic Top",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/a4b1b6ac-6088-4a5e-b1dd-d5d0fb0364a7.jpg",
+     "note": "The loose-fitting deep red kurta features delicate white ethnic embroidery on the neckline and sleeves, adding a traditional touch.",
+     "point": {
+      "x": 0.56,
+      "y": 0.52
+     }
+    },
+    {
+     "name": "Women's Light Blue Jeans",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/35e561df-52b8-4416-8ea0-c7d04bec18d5.jpg",
+     "note": "The light blue wide-leg jeans offer a relaxed fit, providing comfort and a casual base for the outfit.",
+     "point": {
+      "x": 0.57,
+      "y": 0.82
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102363692011524099",
+   "image": "https://assets.trendbag.in/ootd/c5c9b85b-f426-45c4-b3d3-81095f09918c.jpg",
+   "title": "Riverbed Wanderer",
+   "summary": "An oversized taupe polo shirt and relaxed light wash jeans offer a comfortable, earthy combination for outdoor exploration.",
+   "color_story": "Muted taupe, light blue denim, and dark accents create a natural, understated palette.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102363692011524099",
+   "aesthetics": [
+    {
+     "slug": "earthy-organic",
+     "name": "Earthy Organic",
+     "weight": 40
+    },
+    {
+     "slug": "normcore",
+     "name": "Normcore",
+     "weight": 30
+    },
+    {
+     "slug": "minimalist",
+     "name": "Minimalist",
+     "weight": 20
+    },
+    {
+     "slug": "utility",
+     "name": "Utility",
+     "weight": 10
+    }
+   ],
+   "palette": [
+    {
+     "name": "Khaki",
+     "hex": "#AD9A8A",
+     "percentage": 100
+    }
+   ],
+   "garments": [
+    {
+     "name": "Women's Beige Polo",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/a29cd786-13a7-45e1-92d0-866a85853b54.jpg",
+     "note": "The relaxed fit is comfortable and practical for an active outdoor day.",
+     "point": {
+      "x": 0.48,
+      "y": 0.39
+     }
+    },
+    {
+     "name": "Women's Light Blue Jeans",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/35e561df-52b8-4416-8ea0-c7d04bec18d5.jpg",
+     "note": "The slightly faded denim complements the earthy top, offering durability for the environment.",
+     "point": {
+      "x": 0.57,
+      "y": 0.82
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102347753656324099",
+   "image": "https://assets.trendbag.in/ootd/1103090b-0341-4ef5-94b4-a6e47ccb719a.jpg",
+   "title": "Sunny Floral Day Out",
+   "summary": "A white floral camisole pairs with light wash jeans for a simple, bright casual look.",
+   "color_story": "Bright pink florals bloom on a white base, grounded by light blue denim.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102347753656324099",
+   "aesthetics": [
+    {
+     "slug": "college-casual",
+     "name": "College Casual",
+     "weight": 40
+    },
+    {
+     "slug": "floral-romantic",
+     "name": "Floral Romantic",
+     "weight": 30
+    },
+    {
+     "slug": "clean-girl",
+     "name": "Clean Girl",
+     "weight": 20
+    },
+    {
+     "slug": "boho",
+     "name": "Boho",
+     "weight": 10
+    }
+   ],
+   "palette": [
+    {
+     "name": "Light gray",
+     "hex": "#EBE0E5",
+     "percentage": 52
+    },
+    {
+     "name": "Silver",
+     "hex": "#C9ACB2",
+     "percentage": 48
+    }
+   ],
+   "garments": [
+    {
+     "name": "Women's Floral Sleeveless Top",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/defca5c6-8b32-40e1-ac26-be2e1e9d49f6.jpg",
+     "note": "The white camisole with pink floral print offers a sweet, summery touch with charming tied shoulder straps.",
+     "point": {
+      "x": 0.48,
+      "y": 0.52
+     }
+    },
+    {
+     "name": "Women's Light Blue Jeans",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/35e561df-52b8-4416-8ea0-c7d04bec18d5.jpg",
+     "note": "The light blue denim jeans provide a classic, comfortable base, pairing well with the vibrant top.",
+     "point": {
+      "x": 0.57,
+      "y": 0.82
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102649772904452100",
+   "image": "https://assets.trendbag.in/ootd/74a28f69-3065-45bc-a042-bbe89b513d6f.jpg",
+   "title": "Classic Navy Professional",
+   "summary": "The navy suit is paired with a white shirt and brown shoes for a smart, clean appearance.",
+   "color_story": "Deep navy and crisp white with warm brown footwear and subtle gold accents.",
+   "handle": "rishi",
+   "href": "https://share.trendbag.in/ootd/102649772904452100",
+   "aesthetics": [
+    {
+     "slug": "business-casual",
+     "name": "Business Casual",
+     "weight": 40
+    },
+    {
+     "slug": "smart-casual",
+     "name": "Smart Casual",
+     "weight": 30
+    },
+    {
+     "slug": "minimalist",
+     "name": "Minimalist",
+     "weight": 20
+    },
+    {
+     "slug": "old-money",
+     "name": "Old Money",
+     "weight": 10
+    }
+   ],
+   "palette": [
+    {
+     "name": "Navy blue",
+     "hex": "#000080",
+     "percentage": 33
+    },
+    {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "percentage": 33
+    },
+    {
+     "name": "Brown",
+     "hex": "#8B4513",
+     "percentage": 33
+    }
+   ],
+   "garments": [
+    {
+     "name": "Men's Navy Blue Suit Jacket",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/d6620215-5113-4fae-95be-aa3cfd2831b3.jpg",
+     "note": "The jacket is a good classic cut, but the sleeves appear a touch long, covering part of the shirt cuff.",
+     "point": {
+      "x": 0.47,
+      "y": 0.53
+     }
+    },
+    {
+     "name": "Men's White Dress Shirt",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/700a9897-168b-4b80-b317-0678271d0824.jpg",
+     "note": "The shirt is clean and well-ironed, providing a sharp contrast to the suit.",
+     "point": {
+      "x": 0.48,
+      "y": 0.4
+     }
+    },
+    {
+     "name": "Men's Navy Blue Dress Trousers",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/fe088fe9-5a18-4c65-be8f-bcf94c0a5d7b.jpg",
+     "note": "The trousers are a good match to the jacket, though they might be slightly long, causing a small break at the shoes.",
+     "point": {
+      "x": 0.48,
+      "y": 0.75
+     }
+    },
+    {
+     "name": "Men's Brown Oxford Shoes",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/ef0f3a78-b648-44c9-b0a4-568fc7b76c3a.jpg",
+     "note": "The brown shoes provide a nice earthy contrast to the navy suit.",
+     "point": {
+      "x": 0.48,
+      "y": 0.93
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102079074930692096",
+   "image": "https://assets.trendbag.in/ootd/b4b61dce-71db-4fff-9a26-057cd5d6fbd9.jpg",
+   "title": "Urban Blue Ease",
+   "summary": "The relaxed blue midi dress pairs with simple brown flat sandals for comfortable evening wear.",
+   "color_story": "A deep royal blue is grounded by warm earthy brown tones.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102079074930692096",
+   "aesthetics": [
+    {
+     "slug": "cottagecore",
+     "name": "Cottagecore",
+     "weight": 40
+    },
+    {
+     "slug": "boho",
+     "name": "Boho",
+     "weight": 30
+    },
+    {
+     "slug": "normcore",
+     "name": "Normcore",
+     "weight": 30
+    }
+   ],
+   "palette": [
+    {
+     "name": "Dark Brown",
+     "hex": "#5E3E2B",
+     "percentage": 100
+    }
+   ],
+   "garments": [
+    {
+     "name": "Women's Blue Midi Dress",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/a94171b6-b2dd-4366-b619-025a321b815f.jpg",
+     "note": "",
+     "point": {
+      "x": 0.45,
+      "y": 0.6
+     }
+    },
+    {
+     "name": "Women's Brown Sandals",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/8496da41-8ce1-4c56-bf41-ba0e81f951b9.jpg",
+     "note": "",
+     "point": {
+      "x": 0.6,
+      "y": 0.95
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102642135076868096",
+   "image": "https://assets.trendbag.in/ootd/bf209d09-98c1-4ea2-8796-9f038b94b3cf.jpg",
+   "title": "Relaxed Night Beach Stroll",
+   "summary": "The striped long-sleeve polo and loose khaki trousers make for a comfortable, laid-back beach walk look.",
+   "color_story": "Classic red and white stripes paired with soft khaki for a relaxed vibe.",
+   "handle": "rishi",
+   "href": "https://share.trendbag.in/ootd/102642135076868096",
+   "aesthetics": [
+    {
+     "slug": "resort-wear",
+     "name": "Resort Wear",
+     "weight": 40
+    },
+    {
+     "slug": "college-casual",
+     "name": "College Casual",
+     "weight": 30
+    },
+    {
+     "slug": "normcore",
+     "name": "Normcore",
+     "weight": 30
+    }
+   ],
+   "palette": [
+    {
+     "name": "Bone",
+     "hex": "#DAD6C9",
+     "percentage": 53
+    },
+    {
+     "name": "Red",
+     "hex": "#FF0000",
+     "percentage": 23
+    },
+    {
+     "name": "Black",
+     "hex": "#000000",
+     "percentage": 23
+    }
+   ],
+   "garments": [
+    {
+     "name": "Men's Striped Polo Shirt",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/6ebac796-052d-4acb-bdad-473b38b9c8d6.jpg",
+     "note": "This classic rugby-style polo adds a casual and slightly preppy feel, fitting for relaxed wear.",
+     "point": {
+      "x": 0.49,
+      "y": 0.45
+     }
+    },
+    {
+     "name": "Men's Beige Trousers",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/cf3f29dd-09e4-48ab-8e09-ec26b0e98fbf.jpg",
+     "note": "The very loose, almost pajama-like khaki trousers prioritize comfort for a beachside evening.",
+     "point": {
+      "x": 0.49,
+      "y": 0.8
+     }
+    },
+    {
+     "name": "Men's Black Sunglasses",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/b5c6882f-c6a7-4088-84e8-1ac8be8b6d70.jpg",
+     "note": "Worn at night, these sunglasses do not contribute functionally or aesthetically to the outfit.",
+     "point": {
+      "x": 0.39,
+      "y": 0.27
+     }
+    }
+   ],
+   "products": []
+  },
+  {
+   "id": "102390736883716096",
+   "image": "https://assets.trendbag.in/ootd/1627aa69-1e1f-449b-95fb-6f528b952ab3.jpg",
+   "title": "Oceanic White and Black",
+   "summary": "A clean white ribbed tank and dark trousers create a simple, practical look for wading in the water.",
+   "color_story": "Crisp white and deep black form a strong, clean contrast.",
+   "handle": "avaneet",
+   "href": "https://share.trendbag.in/ootd/102390736883716096",
+   "aesthetics": [
+    {
+     "slug": "minimalist",
+     "name": "Minimalist",
+     "weight": 40
+    },
+    {
+     "slug": "normcore",
+     "name": "Normcore",
+     "weight": 35
+    },
+    {
+     "slug": "beachwear",
+     "name": "Beachwear",
+     "weight": 25
+    }
+   ],
+   "palette": [
+    {
+     "name": "Black",
+     "hex": "#030202",
+     "percentage": 70
+    },
+    {
+     "name": "White",
+     "hex": "#FFFFFF",
+     "percentage": 15
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#443530",
+     "percentage": 15
+    }
+   ],
+   "garments": [
+    {
+     "name": "Unisex Black Sunglasses",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/6b5056a3-cf48-4525-8e06-64115a25e2da.jpg",
+     "note": "The clean white ribbed tank top provides a fresh, comfortable top for beach activity, fitting well.",
+     "point": {
+      "x": 0.56,
+      "y": 0.33
+     }
+    },
+    {
+     "name": "Women's Black Trousers",
+     "image": "https://assets.trendbag.in/wardrobe-items/product-images/6e3efac4-42f9-46d0-968d-6d233e4453fb.jpg",
+     "note": "The dark trousers offer a practical and contrasting base, ideal for wading through water, though full fit is unseen.",
+     "point": {
+      "x": 0.5,
+      "y": 0.6
+     }
+    }
+   ],
+   "products": []
+  }
+ ]
+}

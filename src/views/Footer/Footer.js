@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Logo from '../../components/Logo';
 import Icon from '../../components/Icon';
 import { openConsent } from '../../hooks/consent';
@@ -21,8 +21,8 @@ const PRODUCT_LINKS = [
 const STATIC_PAGES = new Set(PRODUCT_LINKS.filter((l) => l.to).map((l) => l.to));
 
 const COMPANY_LINKS = [
-  { label: 'About', href: '#about-us' },
-  { label: 'Book a demo', href: '#contact' },
+  { label: 'About', to: '/about' },
+  { label: 'Book a demo', to: '/brands#request' },
   { label: 'Contact', href: '#contact' }
 ];
 
@@ -47,15 +47,14 @@ const SOCIALS = [
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const location = useLocation();
   const navigate = useNavigate();
 
   const goToAnchor = (e, href) => {
     e.preventDefault();
     const id = href.replace('#', '');
-    // A section on this page (e.g. #contact on /brands) scrolls in place; otherwise go home.
-    if (location.pathname !== '/' && !document.getElementById(id)) {
-      navigate('/');
+    // A section on this page scrolls in place; otherwise go to /about, where the contact form lives.
+    if (!document.getElementById(id)) {
+      navigate('/about');
       setTimeout(() => {
         const el = document.getElementById(id);
         window.scrollTo({ top: el ? el.offsetTop : 0, behavior: 'smooth' });
@@ -68,7 +67,7 @@ const Footer = () => {
 
   // the marketing pages are static pages (scripts/landing-pages.js): a full page load, not a client route
   const renderLink = (link) =>
-    link.to && STATIC_PAGES.has(link.to) ? (
+    link.to && STATIC_PAGES.has(link.to.split('#')[0]) ? (
       <a href={link.to} className="footer-link">{link.label}</a>
     ) : link.to ? (
       <Link to={link.to} className="footer-link">{link.label}</Link>
@@ -92,8 +91,8 @@ const Footer = () => {
               <span className="footer-wordmark">TrendBag</span>
             </div>
             <p className="footer-tagline">
-              Discover what creators wear, keep a wardrobe of what you own, and buy it
-              in one place.
+              Looks, aesthetics and a weekly theme from people who get dressed and post.
+              Every piece links to the brand.
             </p>
             <div className="footer-socials">
               {SOCIALS.map((s) => (

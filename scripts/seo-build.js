@@ -113,9 +113,30 @@ let template = fs.readFileSync(templatePath, 'utf8');
 for (const re of STRIP) template = template.replace(re, '');
 if (!template.includes('<div id="root"></div>')) throw new Error('template has no empty #root');
 
+// /atlas and one React-shell page per Atlas entry, from public/data/atlas.json
+const fit = (s, min, max) => (s.length > max ? s.slice(0, s.lastIndexOf(' ', max - 1)) + '…' : s.length < min ? null : s);
+function atlasPages() {
+  const { entries } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'data', 'atlas.json'), 'utf8'));
+  const KIND = { aesthetic: 'aesthetic', textile: 'textile', craft: 'craft' };
+  return [
+    {
+      path: '/atlas',
+      title: 'Atlas: fashion aesthetics, textiles and crafts | TrendBag',
+      description: `An A to Z of ${entries.length} aesthetics, textiles and crafts worn in India, each defined and cited with its sources.`
+    },
+    ...entries.map((e) => ({
+      path: `/atlas/${e.slug}`,
+      title: fit(`${e.name}: ${KIND[e.kind]} | TrendBag Atlas`, 0, 65) || e.name,
+      description:
+        fit(e.definition || e.context, 70, 170) ||
+        `${e.name}, a${e.kind === 'aesthetic' ? 'n' : ''} ${KIND[e.kind]} in the TrendBag Atlas, with images and the sources it is based on.`
+    }))
+  ];
+}
+
 async function main() {
   // the creator directory reads the public API; it falls back to static niches, so this never fails the build
-  const dirPages = directory.pages(await directory.load());
+  const dirPages = [...directory.pages(await directory.load()), ...atlasPages()];
   const problems = [];
   for (const p of [...siteMeta, ...pages, ...dirPages]) {
     if (p.title.length > 65) problems.push(`${p.path}: title ${p.title.length} chars`);

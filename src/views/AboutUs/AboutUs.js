@@ -79,8 +79,8 @@ const AboutUs = () => (
     <section id="about-us" className="about section-block">
       <div className="container">
         <RevealOnScroll className="section-head">
-          <p className="tb-kicker tb-kicker--start">Why TrendBag</p>
-          <h2>Built for how people actually shop.</h2>
+          <p className="tb-kicker tb-kicker--start">About TrendBag</p>
+          <h1 className="tb-h2">Built for how people actually shop.</h1>
         </RevealOnScroll>
 
         <div className="about-rows">

@@ -50,40 +50,41 @@ footer {
   position: relative;
 }
 
-/* /lp kit type: one grotesk, headlines at 400 with tight tracking. */
+/* Editorial display + text hierarchy: Newsreader for h1/h2 display, Schibsted Grotesk for UI & prose. */
 h1 {
   font-family: var(--tb-display);
+  font-variation-settings: 'opsz' 72;
   font-weight: 400;
-  line-height: 1.04;
+  font-size: clamp(2.8rem, 5.8vw, 5.25rem);
+  line-height: 1.02;
   letter-spacing: var(--tb-tracking);
   color: var(--tb-ink);
   text-wrap: balance;
 }
 
-h2,
+h2 {
+  font-family: var(--tb-display);
+  font-variation-settings: 'opsz' 48;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--tb-ink);
+  text-wrap: balance;
+}
+
 h3,
 h4 {
   font-family: var(--tb-sans);
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--tb-ink);
   text-wrap: balance;
 }
 
-h1 {
-  font-size: clamp(2.9rem, 5.8vw, 4.9rem);
-  line-height: 1.02;
-}
-
-h2 {
-  font-weight: 400;
-  letter-spacing: var(--tb-tracking);
-  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
-}
-
 h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
 }
 
 p {
