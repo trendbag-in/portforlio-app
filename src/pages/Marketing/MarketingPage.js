@@ -5,6 +5,7 @@ import RevealOnScroll from '../../components/RevealOnScroll/RevealOnScroll';
 import { ContactView, FooterView } from '../../views';
 import { META } from '../../content/pages';
 import ErCalculator from './ErCalculator';
+import PageIcon from '../../components/PageIcon';
 import './MarketingPage.css';
 
 const Cta = ({ cta, className = '' }) =>
@@ -116,10 +117,11 @@ const MarketingPage = ({ page }) => (
             <ul className="mk-related-list">
               {page.related.filter((p) => META[p]).map((p) => (
                 <li key={p}>
-                  <a href={p} className="tb-card mk-related-card">
+                  <Link to={p} className="tb-card mk-related-card">
+                    <PageIcon path={p} size={26} />
                     <strong>{META[p].h1 || META[p].title}</strong>
                     <span>{META[p].description}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

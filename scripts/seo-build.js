@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 // Post-build: one static HTML file per route with its own title, description, canonical,
-// Open Graph/Twitter tags and JSON-LD. Marketing pages (those with sections) are whole static
-// pages built on the tasteskill kit in public/assets; other routes are the React shell.
+// Open Graph/Twitter tags and JSON-LD. Marketing pages render in the React app; /find-creators pages are whole static
+// pages built on the tasteskill kit in public/assets.
 // Also writes sitemap.xml + robots.txt.
 //
 // Files are written as build/<path>.html (not <path>/index.html) so the Cloudflare assets
 // Worker serves /brands directly instead of redirecting to /brands/.
 const fs = require('fs');
 const path = require('path');
-const { render: renderLanding } = require('./landing-pages');
 const directory = require('./directory-pages');
 
 const ORIGIN = 'https://www.trendbag.in';
@@ -18,8 +17,6 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf8'));
 
 const siteMeta = read('site-meta.json');
 const pages = [...read('pages-a.json'), ...read('pages-b.json')];
-// marketing pages served by the React app (MarketingPage) rather than as static kit pages
-const REACT_PAGES = new Set(['/brands', '/creators']);
 const byPath = Object.fromEntries([...siteMeta, ...pages].map((p) => [p.path, p]));
 
 const esc = (s = '') =>
@@ -146,8 +143,6 @@ async function main() {
     // marketing pages are static kit pages (scripts/landing-pages.js); the rest stay the React shell
     const html = p.html
       ? p.html({ headTags: headFor(p), byPath })
-      : p.sections && !REACT_PAGES.has(p.path)
-      ? renderLanding(p, { headTags: headFor(p), byPath })
       : template.replace('</head>', headFor(p) + '</head>');
     const out = p.path === '/' ? templatePath : path.join(BUILD, p.path.slice(1) + '.html');
     fs.mkdirSync(path.dirname(out), { recursive: true });

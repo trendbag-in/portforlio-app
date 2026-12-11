@@ -1,15 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from '../Logo';
+import PageIcon from '../PageIcon';
 import { useHome, PLAY_URL } from '../../hooks/home';
 import { canRemember } from '../../hooks/consent';
 import './Navbar.css';
 
-// Real pages (crawlable URLs), next to the in-page section links. Plain links: these are static pages.
+// Real pages (crawlable URLs), next to the in-page section links.
+const ATLAS_LINK = { to: '/atlas', label: 'Atlas' };
 const ROUTE_LINKS = [
-  { to: '/atlas', label: 'Atlas' },
   { to: '/brands', label: 'For brands' },
   { to: '/creators', label: 'For creators' }
+];
+// the Platform menu: every product page, with a one-line summary
+const PLATFORM = [
+  { to: '/platform/briefs', label: 'Briefs', note: 'Brief creators on your own products' },
+  { to: '/platform/product-seeding', label: 'Product seeding', note: 'Ship samples as ₹0 Shopify orders' },
+  { to: '/platform/attribution', label: 'Attribution', note: 'See which creator drove each order' },
+  { to: '/platform/creator-intelligence', label: 'Creator intelligence', note: 'Niche, language and engagement per creator' },
+  { to: '/platform/partnership-ads', label: 'Partnership ads', note: 'Run creator posts as Meta ads' },
+  { to: '/creator-audit', label: 'Creator audit', note: 'Free engagement-rate check' }
 ];
 
 // minimal: landing pages (/brands, /creators…) drop the home page's section links and use
@@ -25,6 +35,7 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
   const [activeSection, setActiveSection] = useState('');
   const [theme, setTheme] = useState('dark');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [platformOpen, setPlatformOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -41,13 +52,35 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
     document.documentElement.setAttribute('data-theme', next);
   };
 
-  // Escape closes the mobile menu.
+  // Escape closes the mobile menu and the Platform menu.
   useEffect(() => {
-    if (!menuOpen) return undefined;
-    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    if (!menuOpen && !platformOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      setPlatformOpen(false);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [menuOpen]);
+  }, [menuOpen, platformOpen]);
+
+  // a new page closes both menus
+  useEffect(() => {
+    setMenuOpen(false);
+    setPlatformOpen(false);
+  }, [location.pathname]);
+
+  const routeLink = (l) => (
+    <Link
+      key={l.to}
+      to={l.to}
+      onClick={() => setMenuOpen(false)}
+      className={`navbar-link ${location.pathname.startsWith(l.to) ? 'is-active' : ''}`}
+    >
+      {l.label}
+    </Link>
+  );
+  const onPlatform = PLATFORM.some((l) => location.pathname === l.to);
 
   // Highlight the section under the top bar: the lowest one whose top has passed it.
   useEffect(() => {
@@ -99,16 +132,49 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
               {item.label}
             </button>
           ))}
-          {ROUTE_LINKS.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              onClick={() => setMenuOpen(false)}
-              className={`navbar-link ${location.pathname.startsWith(l.to) ? 'is-active' : ''}`}
+          {routeLink(ATLAS_LINK)}
+          <div
+            className={`navbar-drop ${platformOpen ? 'is-open' : ''}`}
+            onMouseEnter={() => setPlatformOpen(true)}
+            onMouseLeave={() => setPlatformOpen(false)}
+          >
+            <button
+              type="button"
+              className={`navbar-link navbar-drop-btn ${onPlatform ? 'is-active' : ''}`}
+              aria-expanded={platformOpen}
+              aria-controls="platform-menu"
+              onClick={() => setPlatformOpen((o) => !o)}
             >
-              {l.label}
-            </Link>
-          ))}
+              Platform
+              <svg className="navbar-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <div className="navbar-drop-panel" id="platform-menu">
+              <ul>
+                {PLATFORM.map((l) => (
+                  <li key={l.to}>
+                    <Link
+                      to={l.to}
+                      className="navbar-drop-item"
+                      onClick={(e) => {
+                        e.currentTarget.blur(); // drop :focus-within so the panel closes
+                        setMenuOpen(false);
+                        setPlatformOpen(false);
+                      }}
+                    >
+                      <PageIcon path={l.to} />
+                      <span>
+                        <strong>{l.label}</strong>
+                        <small>{l.note}</small>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          {ROUTE_LINKS.map(routeLink)}
         </div>
 
         <div className="navbar-actions">
@@ -126,9 +192,9 @@ const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL 
           </button>
 
           {cta.href.startsWith('http') ? (
-            <a className="navbar-cta" href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}</a>
+            <a className="navbar-cta" href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}<svg className="navbar-cta-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
           ) : (
-            <button className="navbar-cta" onClick={() => goToSection('contact')}>{cta.label}</button>
+            <button className="navbar-cta" onClick={() => goToSection('contact')}>{cta.label}<svg className="navbar-cta-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           )}
 
           <button

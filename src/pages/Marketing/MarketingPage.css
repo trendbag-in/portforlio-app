@@ -112,3 +112,5 @@
 .mk-page .mk-faq-item summary::-webkit-details-marker { display: none; }
 .mk-page .mk-faq-item summary::after { content: '+'; color: var(--tb-ink-3); font-weight: 400; }
 .mk-page .mk-faq-item[open] summary::after { content: '−'; }
+.mk-page .mk-related-card .page-icon { color: var(--tb-ink-2); margin-bottom: 0.4rem; }
+.mk-page .mk-related-card:hover .page-icon { color: var(--tb-ink); }

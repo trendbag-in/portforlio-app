@@ -18,8 +18,8 @@ const PRODUCT_LINKS = [
   { label: 'Open the app', href: 'https://app.trendbag.in', external: true }
 ];
 
-// /brands and /creators are React routes; the other product pages are static kit pages
-const STATIC_PAGES = new Set(PRODUCT_LINKS.filter((l) => l.to && !['/brands', '/creators'].includes(l.to)).map((l) => l.to));
+// every marketing page is a React route; only the creator directory is still a static kit page
+const STATIC_PAGES = new Set(['/find-creators']);
 
 const COMPANY_LINKS = [
   { label: 'About', to: '/about' },
