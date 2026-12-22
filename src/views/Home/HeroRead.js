@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LOOKS } from '../../data/looks';
-import { useHome, PLAY_URL, WEB_APP_URL } from '../../hooks/home';
+import { useHome, WEB_APP_URL } from '../../hooks/home';
 import { useAtlas } from '../../hooks/atlas';
 import { prefersReducedMotion } from '../../hooks/motion';
 import './HeroRead.css';
@@ -48,8 +48,7 @@ export default function HeroRead() {
           under a name in the Atlas.
         </p>
         <div className="hr-actions">
-          <a className="hero-action hero-action--primary" href={PLAY_URL} {...ext}>Get the app</a>
-          <a className="hero-action" href={WEB_APP_URL} {...ext}>Open in browser</a>
+          <a className="hero-action hero-action--primary" href={WEB_APP_URL} {...ext}>Open TrendBag</a>
         </div>
 
         {/* always rendered at full size, so nothing moves when the looks arrive */}

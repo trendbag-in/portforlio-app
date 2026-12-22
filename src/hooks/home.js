@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.vishwejeetsingh.userapp';
 export const WEB_APP_URL = 'https://app.trendbag.in';
 
 // public/data/home.json, written by scripts/snapshot-home.js; fetched once per page load

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallba
 import { Link } from 'react-router-dom';
 import LetterIndex from '../../components/LetterIndex/LetterIndex';
 import { LOOKS } from '../../data/looks';
-import { useHome, PLAY_URL, WEB_APP_URL } from '../../hooks/home';
+import { useHome, WEB_APP_URL } from '../../hooks/home';
 import { useAtlas, KINDS } from '../../hooks/atlas';
 import { prefersReducedMotion } from '../../hooks/motion';
 import HeroRead from './HeroRead';
@@ -319,7 +319,7 @@ const Theme = ({ t }) => {
         </ol>
       )}
       <a className="h-link" href={t.href} {...ext}>
-        Enter from the app
+        Enter on TrendBag
       </a>
     </section>
   );

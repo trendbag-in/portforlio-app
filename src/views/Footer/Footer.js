@@ -15,7 +15,7 @@ const PRODUCT_LINKS = [
   { label: 'Partnership ads', to: '/platform/partnership-ads' },
   { label: 'Find creators', to: '/find-creators' },
   { label: 'Creator audit', to: '/creator-audit' },
-  { label: 'Open the app', href: 'https://app.trendbag.in', external: true }
+  { label: 'Open TrendBag', href: 'https://app.trendbag.in', external: true }
 ];
 
 

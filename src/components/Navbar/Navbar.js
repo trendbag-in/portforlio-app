@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from '../Logo';
 import PageIcon from '../PageIcon';
-import { useHome, PLAY_URL } from '../../hooks/home';
+import { useHome, WEB_APP_URL } from '../../hooks/home';
 import { canRemember } from '../../hooks/consent';
 import './Navbar.css';
 
@@ -25,7 +25,7 @@ const PLATFORM = [
 
 // minimal: landing pages (/brands, /creators…) drop the home page's section links and use
 // the page's own CTA, so Instagram bio traffic sees one path forward.
-const Navbar = ({ minimal = false, cta = { label: 'Get the app', href: PLAY_URL } }) => {
+const Navbar = ({ minimal = false, cta = { label: 'Open TrendBag', href: WEB_APP_URL } }) => {
   const home = useHome();
   const NAV_ITEMS = minimal
     ? [{ id: 'contact', label: 'Contact' }]
