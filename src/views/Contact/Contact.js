@@ -238,6 +238,10 @@ const Contact = ({ defaultRole = 'shopper' }) => {
                 </label>
               )}
 
+              <p className="contact-note">
+                We use these details only to reply to you{isWaitlist ? ' and email you when creator access opens' : ''}. See our <a href="/privacy">privacy policy</a>.
+              </p>
+
               {error && <p className="contact-error" role="alert">{error}</p>}
 
               <button type="submit" className="tb-btn tb-btn--primary contact-submit" disabled={isSubmitting}>
