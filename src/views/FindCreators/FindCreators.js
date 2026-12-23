@@ -140,7 +140,7 @@ const FindCreators = () => {
                   </div>
                   <ol className="mk-grid mk-grid--steps">
                     {[
-                      ['Join TrendBag as a creator', 'Free to join, with no follower minimum.'],
+                      ['Join the creator waitlist', 'Free to join. Access opens on 26 January for creators with 2,000+ Instagram followers.'],
                       ['Connect your Instagram', 'TrendBag reads your public posts to work out your niches, formats and languages.'],
                       ['Turn on the brand directory', 'In Account & privacy, switch on Show me in the brand directory. You can switch it off at any time.']
                     ].map(([t, b], i) => (

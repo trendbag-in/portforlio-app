@@ -18,15 +18,15 @@ const ROLES = [
 const QUESTIONS = {
   brand: [{ id: 'platform', label: 'Your store runs on', options: ['Shopify', 'WooCommerce', 'Magento', 'Wix', 'Other'] }],
   creator: [
-    { id: 'niche', label: 'You mostly post about', options: ['Fashion', 'Beauty', 'Lifestyle', 'Fitness', 'Travel', 'Food', 'Other'] },
-    { id: 'followers', label: 'Instagram followers', options: ['Under 1K', '1K–10K', '10K–50K', '50K–100K', '100K+'] },
+    { id: 'niche', label: 'You mostly post about', options: ['Fashion', 'Jewellery', 'Electronics', 'Other'] },
+    { id: 'followers', label: 'Instagram followers', options: ['Under 2K', '2K–10K', '10K–50K', '50K+'] },
     { id: 'source', label: 'Where did you hear about us', options: ['Instagram', 'A friend or creator', 'Google', 'College', 'LinkedIn', 'Other'] }
   ]
 };
 // Optional text field per role.
 const EXTRA = {
   brand: { id: 'store', label: 'Store website', placeholder: 'yourbrand.com', inputMode: 'url' },
-  creator: { id: 'handle', label: 'Instagram handle', placeholder: '@yourhandle' }
+  creator: { id: 'handle', label: 'Instagram handle', placeholder: '@yourhandle', required: true }
 };
 
 // defaultRole pins the role chip on pages that already know the visitor (/brands, /creators).
@@ -40,6 +40,9 @@ const Contact = ({ defaultRole = 'shopper' }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
+  const [adult, setAdult] = useState(false);
+  // Creator access is waitlist-only until launch.
+  const isWaitlist = role === 'creator';
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -53,10 +56,16 @@ const Contact = ({ defaultRole = 'shopper' }) => {
       setError(`Pick an answer for "${missing.label}".`);
       return;
     }
+    if (isWaitlist && !adult) {
+      setError('Tick the box to confirm you are 18 or older.');
+      return;
+    }
     setIsSubmitting(true);
     setError('');
     // No free-text message any more; the API still requires one, so send what the form knows.
     const lines = [
+      isWaitlist && 'Waitlist: creator access opens 26 Jan',
+      isWaitlist && 'Age: 18 or older',
       ...questions.map((q) => `${q.label}: ${answers[q.id]}`),
       extra && formData[extra.id] && `${extra.label}: ${formData[extra.id]}`
     ].filter(Boolean);
@@ -83,7 +92,8 @@ const Contact = ({ defaultRole = 'shopper' }) => {
       setIsSuccess(true);
       setFormData({ name: '', email: '', store: '', handle: '' });
       setAnswers({});
-      setTimeout(() => setIsSuccess(false), 2500);
+      setAdult(false);
+      if (!isWaitlist) setTimeout(() => setIsSuccess(false), 2500);
     } catch (err) {
       setIsSubmitting(false);
       setError(err.message || 'That did not send. Please try again.');
@@ -128,9 +138,18 @@ const Contact = ({ defaultRole = 'shopper' }) => {
 
         <RevealOnScroll className="contact-form-side" delay={160}>
           <div className="contact-panel tb-card--ruled">
-            <h3>{isBrand ? 'Tell us about your store' : role === 'creator' ? 'Tell us about your page' : 'Leave your details'}</h3>
-            <p className="contact-panel-lede">We usually get back within two working days.</p>
+            <h3>{isBrand ? 'Tell us about your store' : isWaitlist ? 'Join the creator waitlist' : 'Leave your details'}</h3>
+            <p className="contact-panel-lede">
+              {isWaitlist
+                ? 'Creator access opens on 26 January. You need 2,000+ Instagram followers to be approved.'
+                : 'We usually get back within two working days.'}
+            </p>
 
+            {isWaitlist && isSuccess ? (
+              <p className="contact-success" role="status">
+                You're on the list. We'll email you when creator access opens on 26 January.
+              </p>
+            ) : (
             <form onSubmit={handleSubmit} className="contact-form">
               <fieldset className="contact-field contact-roles">
                 <legend>I'm a</legend>
@@ -185,6 +204,7 @@ const Contact = ({ defaultRole = 'shopper' }) => {
                       value={formData[extra.id]}
                       onChange={handleInputChange}
                       placeholder={extra.placeholder}
+                      required={extra.required}
                     />
                   </div>
                 )}
@@ -209,13 +229,20 @@ const Contact = ({ defaultRole = 'shopper' }) => {
                 </fieldset>
               ))}
 
+              {isWaitlist && (
+                <label className="contact-check">
+                  <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} required />
+                  <span>I'm 18 or older</span>
+                </label>
+              )}
 
               {error && <p className="contact-error" role="alert">{error}</p>}
 
               <button type="submit" className="tb-btn tb-btn--primary contact-submit" disabled={isSubmitting}>
-                {isSubmitting ? 'Sending' : isSuccess ? 'Sent' : 'Send'}
+                {isSubmitting ? 'Sending' : isSuccess ? 'Sent' : isWaitlist ? 'Join the waitlist' : 'Send'}
               </button>
             </form>
+            )}
           </div>
         </RevealOnScroll>
       </div>

@@ -154,6 +154,26 @@
   cursor: not-allowed;
 }
 
+.contact-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.contact-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--tb-ink, #111);
+}
+
+.contact-success {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  padding: 1.25rem 0;
+}
+
 .contact-error {
   color: var(--tb-error, #D11F1F);
   font-size: 0.875rem;

@@ -3,28 +3,28 @@
     "path": "/creators",
     "hero": {"src": "/img/creator-800.jpg", "srcSet": "/img/creator-400.jpg 400w, /img/creator-800.jpg 800w", "alt": "A fashion creator filming a Reel in a sunlit room", "pos": "50% 40%", "pins": [{"text": "New brief: linen co-ords", "x": 6, "y": 10}, {"text": "Reel approved", "x": 52, "y": 62}, {"text": "Payout sent", "x": 10, "y": 82}]},
     "persona": "creator",
-    "landing": {"proof":"Withdraw to your Indian bank account from ₹100.","app":{"heading":"Briefs, submissions and payouts in one app","intro":"Apply to briefs, follow the product shipped to you, submit your video and see approved fees land in your ₹ balance."},"statement":{"heading":"Brands pay per approved video","line":"TrendBag has no follower minimum for UGC jobs."}},
+    "landing": {"proof":"Withdraw to your Indian bank account from ₹100.","app":{"heading":"Briefs, submissions and payouts in one app","intro":"Apply to briefs, follow the product shipped to you, submit your video and see approved fees land in your ₹ balance."},"statement":{"heading":"Brands pay per approved video","line":"Apply with 2,000+ Instagram followers from 26 January."}},
     "keyword": "UGC creator in India",
     "title": "Become a UGC Creator in India, Get Paid | TrendBag",
-    "description": "Become a UGC creator in India with no follower minimum. Shoot Reels for fashion brands and get paid in ₹ per approved video. Join free and apply to briefs.",
+    "description": "Become a UGC creator in India. Access opens 26 January for Instagram creators with 2,000+ followers. Join the free waitlist, get paid per approved video.",
     "kicker": "For creators",
     "h1": "Become a paid UGC creator in India",
-    "lede": "Fashion brands on TrendBag pay for the video, not your follower count. Pick a brief, shoot a Reel, and get paid in ₹ once the brand approves it.",
+    "lede": "Fashion brands on TrendBag pay in ₹ for each approved video. Creator access opens on 26 January for Instagram creators with 2,000+ followers. Join the waitlist now.",
     "status": "early-access",
     "cta": {
-      "label": "Join as a creator",
-      "href": "https://app.trendbag.in/auth/signup?return=/creator/become-creator"
+      "label": "Join the waitlist",
+      "href": "#contact"
     },
     "sections": [
       {
         "id": "how-it-works",
         "heading": "How to start as a UGC creator in India on TrendBag",
-        "intro": "Six steps from sign-up to your first payout. No agency, no follower threshold.",
+        "intro": "Six steps from the waitlist to your first payout. No agency in between.",
         "layout": "steps",
         "items": [
           {
-            "title": "Sign up",
-            "body": "Download the TrendBag app on Android or iOS, or open app.trendbag.in, and create your creator account."
+            "title": "Join the waitlist",
+            "body": "Leave your name, email and Instagram handle below. When creator access opens on 26 January, we email you a link to set up your account."
           },
           {
             "title": "Build your profile with 2 samples",
@@ -54,8 +54,8 @@
         "layout": "cards",
         "items": [
           {
-            "title": "No follower minimum for UGC jobs",
-            "body": "UGC jobs pay for the video you make, whatever the size of your audience. A creator with a few hundred followers can apply to the same briefs."
+            "title": "2,000 followers is enough",
+            "body": "UGC jobs pay for the video you make, not for a big audience. If you have 2,000 or more Instagram followers, you can apply to the same briefs as larger creators."
           },
           {
             "title": "Payouts funded upfront",
@@ -131,7 +131,7 @@
       },
       {
         "q": "Do I need followers to become a UGC creator?",
-        "a": "No. UGC is content that brands use on their own pages and ads, so they pay for the video rather than your audience. TrendBag has no follower minimum for UGC jobs. What matters is your profile: two strong samples, clear audio, good lighting and a verified badge from the UGC basics test brief help brands pick you."
+        "a": "You need at least 2,000 Instagram followers to be approved on TrendBag. Beyond that, UGC is content that brands use on their own pages and ads, so they pay for the video rather than your audience. What matters is your profile: two strong samples, clear audio, good lighting and a verified badge from the UGC basics test brief help brands pick you."
       },
       {
         "q": "How do UGC creators get paid on TrendBag?",
