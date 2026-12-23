@@ -192,6 +192,15 @@
   .contact-form-row {
     grid-template-columns: 1fr;
   }
+
+  /* Form first on phones, so #contact lands on it. */
+  .contact-form-side {
+    order: -1;
+  }
+
+  .contact-submit {
+    align-self: stretch;
+  }
 }
 
 /* Role selector — chips, matching the Features filter, so the whole site uses

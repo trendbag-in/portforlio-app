@@ -19,8 +19,7 @@ const QUESTIONS = {
   brand: [{ id: 'platform', label: 'Your store runs on', options: ['Shopify', 'WooCommerce', 'Magento', 'Wix', 'Other'] }],
   creator: [
     { id: 'niche', label: 'You mostly post about', options: ['Fashion', 'Jewellery', 'Electronics', 'Other'] },
-    { id: 'followers', label: 'Instagram followers', options: ['Under 2K', '2K–10K', '10K–50K', '50K+'] },
-    { id: 'source', label: 'Where did you hear about us', options: ['Instagram', 'A friend or creator', 'Google', 'College', 'LinkedIn', 'Other'] }
+    { id: 'followers', label: 'Instagram followers', options: ['Under 2K', '2K–10K', '10K–50K', '50K+'] }
   ]
 };
 // Optional text field per role.
@@ -151,6 +150,8 @@ const Contact = ({ defaultRole = 'shopper' }) => {
               </p>
             ) : (
             <form onSubmit={handleSubmit} className="contact-form">
+              {/* Persona pages already know the role. */}
+              {!['creator', 'brand'].includes(defaultRole) && (
               <fieldset className="contact-field contact-roles">
                 <legend>I'm a</legend>
                 <div className="contact-role-chips">
@@ -167,6 +168,7 @@ const Contact = ({ defaultRole = 'shopper' }) => {
                   ))}
                 </div>
               </fieldset>
+              )}
 
               <div className={`contact-form-row${extra ? ' contact-form-row--3' : ''}`}>
                 <div className="contact-field">
